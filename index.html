@@ -1,0 +1,2130 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#090b14" name="theme-color" />
+    <link rel="icon" href="https://unimice.ru/images/favicon.webp" />
+    <meta content="Mouse Moon 3.0 — третий сезон магического Minecraft-сервера: новые расы, босс в вулкане, питомцы-рыцари, Thaumcraft, экраны на мане и гардероб." name="description" />
+    <title>Mouse Moon 3.0 — Третий сезон</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap");
+      :root {
+        --bg: #0d111b;
+        --panel: #151c2a;
+        --panel2: #1b2638;
+        --text: #f4f6fb;
+        --muted: #aab5c7;
+        --purple: #8c9ff5;
+        --blue: #61c5e8;
+        --line: rgba(180, 198, 225, 0.13);
+        --glow: 0 14px 42px rgba(0, 0, 0, 0.24);
+        --radius: 18px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Manrope, system-ui, sans-serif;
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -2;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(8, 12, 22, 0.12) 0%,
+            rgba(9, 13, 24, 0.32) 28%,
+            rgba(10, 14, 25, 0.78) 62%,
+            #0d111b 100%
+          ),
+          url("img/background.webp") center top/cover no-repeat;
+      }
+      body:after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0.13;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+      }
+      .bg-blur {
+        position: fixed;
+        inset: -24px;
+        z-index: -1;
+        pointer-events: none;
+        backdrop-filter: blur(0);
+        -webkit-backdrop-filter: blur(0);
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 8%,
+          rgba(0, 0, 0, 0.12) 24%,
+          rgba(0, 0, 0, 0.72) 58%,
+          #000 82%
+        );
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          transparent 8%,
+          rgba(0, 0, 0, 0.12) 24%,
+          rgba(0, 0, 0, 0.72) 58%,
+          #000 82%
+        );
+        background: rgba(8, 12, 22, 0.18);
+      }
+      .bg-blur:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("img/background.webp") center top/cover no-repeat;
+        filter: blur(18px);
+        opacity: 0.8;
+        mask-image: linear-gradient(to bottom, transparent 12%, #000 78%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 78%);
+      }
+      html {
+        scroll-snap-type: y proximity;
+      }
+      .hero,
+      .section {
+        scroll-snap-align: start;
+        scroll-margin-top: 72px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1160px, calc(100% - 40px));
+        margin: auto;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(9, 11, 20, 0.78);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        font-family: Unbounded, sans-serif;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+      }
+      .brand b {
+        color: var(--purple);
+      }
+      .navlinks {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .navlinks a {
+        font-size: 12px;
+        color: var(--muted);
+        transition: 0.2s;
+      }
+      .navlinks a:hover {
+        color: white;
+      }
+      .nav-cta,
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: linear-gradient(110deg, #657fe0, #369fc1);
+        color: white;
+        font-weight: 800;
+        font-size: 12px;
+        box-shadow: 0 8px 28px rgba(113, 101, 226, 0.22);
+        transition: 0.25s;
+        border: 0;
+      }
+      .nav-cta:hover,
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 34px rgba(113, 101, 226, 0.35);
+      }
+      .hero {
+        min-height: 690px;
+        display: grid;
+        align-items: center;
+        position: relative;
+        padding: 90px 0 80px;
+        overflow: hidden;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        width: 620px;
+        height: 620px;
+        right: -90px;
+        top: 15px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(79, 145, 183, 0.16),
+          rgba(66, 110, 184, 0.05) 42%,
+          transparent 70%
+        );
+        filter: blur(8px);
+        animation: pulse 7s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.12);
+          opacity: 0.65;
+        }
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        align-items: center;
+        position: relative;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #a9dff0;
+        border: 1px solid rgba(97, 197, 232, 0.25);
+        background: rgba(97, 197, 232, 0.08);
+        padding: 7px 12px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .eyebrow i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #73d1ed;
+        box-shadow: 0 0 12px #73d1ed;
+      }
+      .hero h1 {
+        font:
+          700 clamp(44px, 7vw, 78px) / 1.08 Unbounded,
+          sans-serif;
+        letter-spacing: -0.055em;
+        margin: 24px 0;
+      }
+      .hero h1 span {
+        display: block;
+        background: linear-gradient(100deg, #d7e4ff, #70cbe9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lead {
+        font-size: 17px;
+        color: #b9c0d2;
+        max-width: 570px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 30px 0;
+      }
+      .btn.secondary {
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid var(--line);
+        box-shadow: none;
+      }
+      .launch {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 36px;
+      }
+      .launch-icon {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: rgba(97, 197, 232, 0.12);
+        font-size: 20px;
+      }
+      .launch small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .launch strong {
+        font-size: 14px;
+      }
+      .hero-art {
+        position: relative;
+      }
+      .hero-art .media-slot {
+        min-height: 420px;
+        border-radius: 30px;
+        transform: rotate(1.2deg);
+        box-shadow:
+          0 35px 100px rgba(0, 0, 0, 0.42),
+          var(--glow);
+      }
+      .media-slot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        overflow: hidden;
+        border: 1px dashed rgba(183, 166, 255, 0.42);
+        background: radial-gradient(ellipse at 50% 40%, rgba(127, 101, 220, 0.22), transparent 55%),
+          linear-gradient(145deg, #1b2035, #101522 65%, #121c2c);
+        color: #b9afd9;
+        min-height: 190px;
+        border-radius: 18px;
+        padding: 24px;
+      }
+      .media-slot:before,
+      .media-slot:after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(190, 180, 255, 0.12);
+        border-radius: 50%;
+        width: 240px;
+        height: 240px;
+        transform: rotate(25deg);
+      }
+      .media-slot:after {
+        width: 340px;
+        height: 340px;
+      }
+      .media-slot > * {
+        position: relative;
+        z-index: 1;
+      }
+      .media-slot b {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .media-slot span {
+        display: block;
+        color: #7f89a5;
+        font-size: 11px;
+        margin-top: 5px;
+      }
+      .media-slot .glyph {
+        font-size: 34px;
+        margin-bottom: 8px;
+      }
+      .hero-art .float-tag {
+        position: absolute;
+        bottom: 24px;
+        left: -20px;
+        background: rgba(16, 20, 34, 0.9);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: 0 14px 35px #0007;
+        font-size: 12px;
+      }
+      .float-tag b {
+        color: #c6b7ff;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: -25px;
+        position: relative;
+        z-index: 2;
+      }
+      .stat {
+        background: rgba(17, 21, 34, 0.88);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 17px 20px;
+      }
+      .stat strong {
+        display: block;
+        font:
+          600 21px Unbounded,
+          sans-serif;
+      }
+      .stat span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .section {
+        padding: 100px 0;
+      }
+      .section.alt {
+        background: linear-gradient(180deg, transparent, rgba(18, 23, 39, 0.58), transparent);
+      }
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 38px;
+      }
+      .kicker {
+        color: #79c9e2;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .section h2 {
+        font:
+          600 clamp(28px, 4vw, 43px) / 1.2 Unbounded,
+          sans-serif;
+        letter-spacing: -0.04em;
+        margin: 12px 0 15px;
+      }
+      .section-head p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .feature {
+        background: linear-gradient(145deg, rgba(25, 31, 50, 0.9), rgba(15, 19, 31, 0.94));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        transition: 0.28s;
+        position: relative;
+        overflow: hidden;
+      }
+      .feature:hover {
+        transform: translateY(-6px);
+        border-color: rgba(97, 197, 232, 0.35);
+        box-shadow: var(--glow);
+      }
+      .feature .ico {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: rgba(97, 197, 232, 0.12);
+        font-size: 22px;
+        margin-bottom: 17px;
+      }
+      .feature h3 {
+        font-size: 17px;
+        margin: 0 0 9px;
+      }
+      .feature p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .feature .tag {
+        display: inline-block;
+        margin-top: 16px;
+        color: #8dd8ee;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 42px;
+        align-items: center;
+        margin: 48px 0;
+      }
+      .story:nth-child(even) .story-media {
+        order: 2;
+      }
+      .story-media .media-slot {
+        min-height: 310px;
+      }
+      .story-copy h3 {
+        font:
+          600 25px Unbounded,
+          sans-serif;
+        line-height: 1.25;
+        margin: 12px 0;
+      }
+      .story-copy p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .story-copy ul {
+        padding-left: 18px;
+        color: #c5cadd;
+        font-size: 13px;
+      }
+      .story-copy li {
+        margin: 7px 0;
+      }
+      .pill-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        padding: 7px 10px;
+        border-radius: 99px;
+        color: #c5cadd;
+        font-size: 10px;
+        font-weight: 700;
+      }
+  
+      .highlight {
+        border: 1px solid rgba(97, 197, 232, 0.22);
+        background: linear-gradient(120deg, rgba(48, 86, 125, 0.23), rgba(27, 104, 126, 0.12));
+        border-radius: 26px;
+        padding: 30px;
+        box-shadow: var(--glow);
+      }
+      .highlight-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      .highlight h3 {
+        font:
+          600 26px Unbounded,
+          sans-serif;
+        margin: 8px 0;
+      }
+      .highlight p {
+        color: #b9c0d2;
+        font-size: 14px;
+      }
+      .highlight .media-slot {
+        margin-top: 20px;
+        min-height: 250px;
+      }
+      .beta {
+        display: inline-block;
+        background: rgba(255, 185, 100, 0.12);
+        border: 1px solid rgba(255, 185, 100, 0.25);
+        color: #ffc783;
+        border-radius: 99px;
+        padding: 6px 10px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+   
+      .capabilities {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .cap {
+        border: 1px solid var(--line);
+        background: rgba(8, 11, 20, 0.32);
+        padding: 13px;
+        border-radius: 12px;
+        font-size: 12px;
+        color: #d8d9e8;
+      }
+      .cap b {
+        color: #bfaeff;
+        margin-right: 6px;
+      }
+      .notice {
+        padding: 15px 17px;
+        border-left: 3px solid #e9ae68;
+        background: rgba(233, 174, 104, 0.08);
+        border-radius: 0 12px 12px 0;
+        color: #d8c3a6;
+        font-size: 12px;
+      }
+      .ring-number {
+        font:
+          700 clamp(42px, 7vw, 70px) Unbounded,
+          sans-serif;
+        background: linear-gradient(100deg, #d7e4ff, #70cbe9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .step {
+        padding: 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--line);
+      }
+      .step b {
+        font-size: 13px;
+      }
+      .step p {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+  
+      .music-services {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .service {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #0c101b;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 15px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .service i {
+        font-style: normal;
+        font-size: 18px;
+        color: #c2b1ff;
+      }
+
+      .countdown {
+        display: flex;
+        gap: 10px;
+        margin: 22px 0;
+      }
+      .timebox {
+        min-width: 76px;
+        padding: 13px 10px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+      .timebox strong {
+        display: block;
+        font:
+          600 24px Unbounded,
+          sans-serif;
+      }
+      .timebox span {
+        font-size: 9px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 38px 0 55px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .backtop {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 10;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: #22243b;
+        border: 1px solid var(--line);
+        color: white;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+      }
+      .backtop.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+  
+      .section-keys {
+        position: fixed;
+        right: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 19;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 10px 8px;
+        border: 1px solid rgba(180, 198, 225, 0.16);
+        border-radius: 18px;
+        background: rgba(8, 12, 21, 0.58);
+        backdrop-filter: blur(14px);
+      }
+      .section-keys a {
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        color: #91a2b8;
+        font-size: 9px;
+        font-weight: 800;
+        transition: 0.2s;
+      }
+      .section-keys a:hover,
+      .section-keys a.active {
+        background: rgba(97, 197, 232, 0.18);
+        color: #bceeff;
+        box-shadow: 0 0 16px rgba(97, 197, 232, 0.15);
+      }
+ 
+      @media (max-width: 850px) {
+        .section-keys {
+          right: 8px;
+          gap: 5px;
+          padding: 7px 5px;
+        }
+        .section-keys a {
+          width: 22px;
+          height: 22px;
+          font-size: 8px;
+        }
+        .navlinks {
+          display: none;
+        }
+        .hero-grid,
+        .story {
+          grid-template-columns: 1fr;
+        }
+        .hero-art {
+          max-width: 620px;
+        }
+        .story:nth-child(even) .story-media {
+          order: 0;
+        }
+        .feature-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .hero {
+          min-height: auto;
+        }
+        .hero-art .media-slot {
+          min-height: 300px;
+        }
+        .capabilities {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .section-keys {
+          right: 5px;
+          top: auto;
+          bottom: 76px;
+          transform: none;
+          flex-direction: row;
+          gap: 2px;
+          padding: 5px;
+          border-radius: 12px;
+        }
+        .section-keys a {
+          width: 21px;
+          height: 21px;
+          font-size: 7px;
+        }
+        .wrap {
+          width: min(100% - 28px, 1160px);
+        }
+        .nav {
+          height: 62px;
+        }
+        .nav-cta {
+          padding: 10px 12px;
+          font-size: 10px;
+        }
+        .hero {
+          padding: 65px 0;
+        }
+        .hero h1 {
+          font-size: 42px;
+        }
+        .lead {
+          font-size: 14px;
+        }
+        .feature-grid,
+        .timeline {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          gap: 8px;
+        }
+        .stat {
+          padding: 13px;
+        }
+        .stat strong {
+          font-size: 17px;
+        }
+        .section {
+          padding: 72px 0;
+        }
+        .story {
+          gap: 22px;
+          margin: 38px 0;
+        }
+        .story-media .media-slot {
+          min-height: 220px;
+        }
+        .highlight {
+          padding: 20px;
+        }
+        .highlight-top {
+          display: block;
+        }
+        .capabilities {
+          grid-template-columns: 1fr 1fr;
+        }
+        .countdown {
+          gap: 6px;
+        }
+        .timebox {
+          min-width: 0;
+          flex: 1;
+          padding: 10px 5px;
+        }
+        .timebox strong {
+          font-size: 18px;
+        }
+        .footer-row {
+          display: block;
+        }
+        .footer-row > * {
+          margin: 8px 0;
+        }
+      }
+ 
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .story-gallery {
+        grid-column: 1/-1;
+        margin-top: 8px;
+        padding: 18px;
+        background: rgba(18, 27, 42, 0.58);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      .gallery-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 13px;
+      }
+      .gallery-head strong {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      .gallery-head span {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+      .gallery-item {
+        min-width: 0;
+        position: relative;
+        border: 1px solid rgba(180, 198, 225, 0.14);
+        border-radius: 12px;
+        overflow: hidden;
+        background: linear-gradient(145deg, #202d40, #141d2b);
+        aspect-ratio: 16/10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #9fb0c6;
+        padding: 10px;
+        transition: 0.22s;
+      }
+      .gallery-item:hover {
+        transform: translateY(-3px);
+        border-color: rgba(97, 197, 232, 0.5);
+      }
+      .gallery-item.gif {
+        grid-column: span 3;
+        aspect-ratio: 16/9;
+        background: linear-gradient(130deg, rgba(49, 103, 136, 0.28), rgba(27, 35, 55, 0.95));
+      }
+      .gallery-item.shot {
+        grid-column: span 2;
+      }
+      .gallery-item .media-label {
+        position: absolute;
+        left: 9px;
+        top: 9px;
+        background: rgba(7, 12, 20, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 4px 7px;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #d4e4f1;
+      }
+      .gallery-item .placeholder-copy {
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      .gallery-item .placeholder-copy b {
+        display: block;
+        color: #d4e4f1;
+        font-size: 12px;
+        margin-bottom: 3px;
+      }
+      .gallery-item .placeholder-copy small {
+        font-size: 9px;
+        color: #8395ad;
+      }
+      .gallery-item.gif:after {
+        content: "GIF";
+        position: absolute;
+        right: 10px;
+        bottom: 8px;
+        color: #8fd7ed;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .media-slot {
+        border-color: rgba(125, 183, 210, 0.3);
+        background: radial-gradient(ellipse at 50% 40%, rgba(62, 132, 160, 0.18), transparent 55%),
+          linear-gradient(145deg, #202c40, #111a29 65%, #142337);
+      }
+      .media-slot:before,
+      .media-slot:after {
+        border-color: rgba(140, 190, 220, 0.1);
+      }
+
+      @media (max-width: 850px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gallery-item.gif {
+          grid-column: span 2;
+        }
+        .gallery-item.shot {
+          grid-column: span 1;
+        }
+      }
+      @media (max-width: 560px) {
+        .story-gallery {
+          padding: 12px;
+        }
+        .gallery-grid {
+          gap: 7px;
+        }
+        .gallery-item {
+          padding: 7px;
+        }
+        .gallery-item .placeholder-copy {
+          font-size: 9px;
+        }
+        .gallery-item .placeholder-copy b {
+          font-size: 10px;
+        }
+      }
+
+
+      .media-slot:has(img),
+      .gallery-item:has(img) {
+        cursor: zoom-in;
+      }
+      img {
+        max-width: 100%;
+      }
+
+  
+      .media-slot:has(img) {
+        padding: 0;
+        min-height: 0;
+        border-style: solid;
+        border-color: var(--line);
+        background: #0c101b;
+      }
+      .media-slot:has(img):before,
+      .media-slot:has(img):after {
+        display: none;
+      }
+      .media-slot:has(img) > div {
+        width: 100%;
+      }
+      .media-slot span:has(> img) {
+        margin: 0;
+        font-size: 0;
+        line-height: 0;
+      }
+      .media-slot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 0.4s;
+      }
+      .media-slot:hover img {
+        transform: scale(1.02);
+      }
+    
+      .media-slot:has(span:nth-of-type(2) img) {
+        padding: 10px;
+      }
+      .media-slot:has(span:nth-of-type(2) img) > div {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      }
+      .media-slot:has(span:nth-of-type(2) img) img {
+        border-radius: 12px;
+      }
+      .hero-art .media-slot:has(img) {
+        min-height: 0;
+      }
+      .story:not(:has(.story-media)) .story-copy {
+        grid-column: 1 / -1;
+      }
+
+ 
+      .gallery-item:has(img) {
+        padding: 0;
+        background: #0c101b;
+      }
+      .gallery-item:has(img) .placeholder-copy,
+      .gallery-item:has(img) .placeholder-copy > span {
+        position: absolute;
+        inset: 0;
+      }
+      .gallery-item:has(img) .placeholder-copy > b {
+        display: none;
+      }
+      .gallery-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+      .gallery-item .media-label,
+      .gallery-item.gif:after {
+        z-index: 2;
+      }
+      .gallery-item.gif:after {
+        background: rgba(7, 12, 20, 0.78);
+        padding: 2px 6px;
+        border-radius: 5px;
+        right: 8px;
+        bottom: 8px;
+      }
+    
+      .gallery-grid.gifs-1 .gif {
+        grid-column: span 6;
+        aspect-ratio: 16/9;
+      }
+      .gallery-grid.gifs-3 .gif {
+        grid-column: span 2;
+      }
+      .gallery-grid.shots-1 .shot {
+        grid-column: span 6;
+      }
+      .gallery-grid.shots-2 .shot {
+        grid-column: span 3;
+      }
+      .gallery-grid.shots-4 .shot {
+        grid-column: span 3;
+      }
+      .gallery-grid.gifs-1.shots-0 .gif,
+      .gallery-grid.gifs-1:not(.shots-0) .gif {
+        max-width: 100%;
+      }
+
+
+      .img-ph {
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-size: 0;
+        color: transparent;
+        border: 1px dashed rgba(183, 166, 255, 0.42);
+        background: rgba(97, 197, 232, 0.08);
+        overflow: hidden;
+      }
+      .img-ph:before {
+        content: "";
+        width: 52%;
+        height: 52%;
+        background: #8fd7ed;
+        opacity: 0.7;
+        -webkit-mask: var(--ph-icon) center / contain no-repeat;
+        mask: var(--ph-icon) center / contain no-repeat;
+      }
+      .img-ph img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .img-ph:has(img):before {
+        display: none;
+      }
+      .img-ph:has(img) {
+        border: 0;
+        background: none;
+      }
+      :root {
+        --ph-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8.6l3.5-3.6 3 3 4-5L19 15.4V7H5zm4 .8a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z'/%3E%3C/svg%3E");
+      }
+      .ring-number.img-ph {
+        width: clamp(64px, 9vw, 96px);
+        aspect-ratio: 1;
+        border-radius: 20px;
+        flex-shrink: 0;
+        -webkit-background-clip: border-box;
+        background-clip: border-box;
+        background-color: rgba(97, 197, 232, 0.08);
+      }
+      .service i.img-ph {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+      }
+
+ 
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: none;
+        place-items: center;
+        padding: 20px;
+        background: rgba(5, 8, 15, 0.92);
+        backdrop-filter: blur(6px);
+        cursor: zoom-out;
+      }
+      .lightbox.open {
+        display: grid;
+      }
+      .lightbox img {
+        max-width: 100%;
+        max-height: 92vh;
+        border-radius: 14px;
+        object-fit: contain;
+      }
+
+      @media (max-width: 850px) {
+        .hero-art .media-slot {
+          transform: none;
+          min-height: 0;
+        }
+        .story {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .story:nth-child(even) .story-media {
+          order: 0;
+        }
+        .gallery-grid .gif,
+        .gallery-grid.gifs-3 .gif {
+          grid-column: span 2;
+        }
+        .gallery-grid .shot,
+        .gallery-grid.shots-2 .shot,
+        .gallery-grid.shots-4 .shot {
+          grid-column: span 1;
+        }
+        .gallery-grid .shot.odd-last,
+        .gallery-grid.shots-1 .shot {
+          grid-column: span 2;
+        }
+        .gallery-grid .gif.odd-last {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 560px) {
+        .media-slot:has(span:nth-of-type(2) img) {
+          padding: 7px;
+        }
+        .media-slot:has(span:nth-of-type(2) img) > div {
+          gap: 7px;
+        }
+        .gallery-item .media-label {
+          font-size: 8px;
+          left: 6px;
+          top: 6px;
+        }
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 48px;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 5.6vw, 66px);
+      }
+      .hero-art .media-slot {
+        min-height: 0;
+        transform: rotate(0.8deg);
+        border-radius: 26px;
+      }
+      .hero-art .media-slot img {
+        min-height: 320px;
+        object-fit: cover;
+      }
+
+ 
+      #tech .story {
+        display: block;
+        margin: 40px 0 0;
+      }
+      #tech .story-copy {
+        max-width: 780px;
+        margin: 0 auto 36px;
+        text-align: center;
+      }
+      #tech .pill-row {
+        justify-content: center;
+      }
+      #tech .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        align-items: stretch;
+      }
+      #tech .feature {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      #tech .feature .ico {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+
+      .story-lg {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 44px;
+        align-items: center;
+        margin: 56px 0;
+      }
+      .story-lg .story-media {
+        width: 100%;
+      }
+      .story-lg .story-media .media-slot {
+        min-height: 0;
+      }
+      .story-lg .story-gallery {
+        margin-top: 10px;
+      }
+
+  
+      .custom-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 28px;
+        align-items: start;
+        margin: 40px 0 0;
+      }
+      .custom-copy {
+        display: grid;
+        gap: 20px;
+      }
+      .custom-card {
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(18, 27, 42, 0.58);
+      }
+      .custom-media {
+        position: sticky;
+        top: 96px;
+      }
+      .custom-media .story-gallery {
+        margin: 0;
+      }
+      @media (min-width: 851px) {
+        .custom-media .gallery-grid .gallery-item.gif {
+          grid-column: span 6;
+        }
+        .custom-media .gallery-grid .gallery-item.shot {
+          grid-column: span 2;
+        }
+      }
+
+      @media (max-width: 850px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .hero h1 {
+          font-size: clamp(40px, 11vw, 62px);
+        }
+        .hero-art .media-slot {
+          transform: none;
+        }
+        .hero-art .media-slot img {
+          min-height: 0;
+        }
+        #tech .feature-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .story-lg {
+          grid-template-columns: 1fr;
+          gap: 22px;
+          margin: 40px 0;
+        }
+        .story-lg .story-media {
+          order: 0 !important;
+        }
+        .custom-grid {
+          grid-template-columns: 1fr;
+        }
+        .custom-media {
+          position: static;
+        }
+      }
+      @media (max-width: 560px) {
+        #tech .feature-grid {
+          grid-template-columns: 1fr;
+        }
+        .custom-card {
+          padding: 20px;
+        }
+      }
+
+  
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-ph {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+      .logo-ph img {
+        object-fit: contain;
+      }
+      .bg-dim {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: #05080f;
+        opacity: 0;
+        will-change: opacity;
+      }
+      @media (max-width: 560px) {
+        .logo-ph {
+          width: 30px;
+          height: 30px;
+        }
+      }
+    
+      /* ---------- Сезон 3 ---------- */
+      [hidden] { display: none !important; }
+      .px { width: 22px; height: 22px; image-rendering: pixelated; vertical-align: -6px; margin-right: 7px; }
+      .feature .ico img { width: 34px; height: 34px; image-rendering: pixelated; object-fit: contain; }
+      a.feature { display: block; }
+      .shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; }
+      .shots figure { margin: 0; grid-column: span 2; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0c101b; }
+      .shots.n2 figure, .shots.n4 figure { grid-column: span 3; }
+      .shots.n1 figure { grid-column: 1 / -1; }
+      .shots img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+      .shots figcaption { padding: 9px 13px; font-size: 12px; color: var(--muted); }
+      .race { margin: 44px 0 0; padding: 30px; border: 1px solid var(--line); border-radius: 26px; background: rgba(18, 27, 42, 0.72); }
+      .race-top { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 34px; align-items: center; }
+      .model { display: grid; place-items: center; }
+      .model img { max-width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45)); }
+      .race h3, .block h3 { font: 600 25px/1.25 Unbounded, sans-serif; margin: 10px 0 12px; }
+      .race p, .block p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+      .race h4, .block h4 { font-size: 15px; margin: 0 0 10px; }
+      .box h4 { font-size: 15px; margin: 0 0 10px; }
+      .race b, .block b, .box b { color: #e6ebf6; }
+      .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+      .cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .box { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(8, 11, 20, 0.38); }
+      .box ol, .box ul { margin: 0; padding-left: 19px; color: #c5cadd; font-size: 13.5px; }
+      .box ul.plain { list-style: none; padding: 0; }
+      .box li { margin: 8px 0; }
+      .box > p { font-size: 13.5px; }
+      .box > :last-child { margin-bottom: 0; }
+      .block { margin: 56px 0 0; }
+      .block > p { max-width: 780px; }
+      code { font-family: ui-monospace, Consolas, monospace; font-size: 0.93em; color: #bceeff; background: rgba(97, 197, 232, 0.1); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+      .petgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+      .pet { padding: 18px 14px; text-align: center; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(97, 135, 178, 0.34), rgba(18, 27, 42, 0.86) 62%); }
+      .pet .model { height: 190px; }
+      .pet .model img { max-height: 180px; }
+      .pet h3 { font-size: 16px; margin: 12px 0 4px; }
+      .pet p { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; min-height: 58px; }
+      .skins { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+      .skins img { width: 30px; height: 30px; image-rendering: pixelated; border-radius: 7px; background: rgba(255, 255, 255, 0.09); }
+      .bossline { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 34px; align-items: center; }
+      .wear { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .wear img { width: 84px; height: 84px; padding: 8px; object-fit: contain; border: 1px solid var(--line); border-radius: 14px; background: rgba(8, 11, 20, 0.45); }
+      .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      .tbl td { padding: 9px 0; border-bottom: 1px solid var(--line); color: #c5cadd; }
+      .tbl tr:last-child td { border: 0; }
+      .tbl td:last-child { text-align: right; padding-left: 14px; color: #fff; font-weight: 700; white-space: nowrap; }
+      .fix { columns: 2; column-gap: 14px; }
+      .fix .box { break-inside: avoid; margin-bottom: 14px; }
+      .notice { font-size: 13px; margin-top: 20px; }
+      .hero-art .media-slot { padding: 0; border-style: solid; }
+      .soon { font: 600 clamp(24px, 4vw, 38px) Unbounded, sans-serif; margin: 20px 0; }
+      .section-keys { gap: 5px; }
+      .section-keys a { width: 24px; height: 24px; }
+      .section-head { position: relative; }
+      @media (max-width: 1320px) { .section-keys { display: none; } }
+      @media (max-width: 1000px) {
+        .petgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .cols.three { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 850px) {
+        .race-top, .bossline, .cols { grid-template-columns: 1fr; }
+        .race-top .model img { max-height: 250px; }
+        .fix { columns: 1; }
+        .shots figure, .shots.n2 figure, .shots.n4 figure { grid-column: 1 / -1; }
+      }
+      @media (max-width: 560px) {
+        .petgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .pet { padding: 14px 10px; }
+        .pet .model { height: 140px; }
+        .pet .model img { max-height: 132px; }
+        .race { padding: 20px 16px; }
+        .wear img { width: 64px; height: 64px; }
+        code { white-space: normal; }
+      }
+
+      body:before { background: linear-gradient(90deg, rgba(8, 12, 22, 0.86) 0%, rgba(8, 12, 22, 0.62) 55%, rgba(8, 12, 22, 0.4) 100%), url("img/background.webp") center top/cover no-repeat; }
+      .bg-blur { background: rgba(8, 12, 22, 0.35); }
+      .bg-blur:before { opacity: 0.45; }
+      .lead, .launch small { color: #dbe2f0; }
+      @media (max-width: 850px) { body:before { background: linear-gradient(180deg, rgba(8, 12, 22, 0.78), rgba(8, 12, 22, 0.86)), url("img/background.webp") center top/cover no-repeat; } }
+      .race-top .model img { width: auto; object-fit: contain; }
+
+      .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+      .screens figure { margin: 0; padding: 18px; border: 1px solid var(--line, rgba(255,255,255,.09)); border-radius: 20px; background: radial-gradient(circle at 50% 40%, rgba(126, 160, 220, 0.5), rgba(18, 26, 44, 0.75) 75%); text-align: center; }
+      .screens img { width: 100%; height: 170px; object-fit: contain; display: block; }
+      .screens figcaption { margin-top: 12px; font-weight: 700; font-size: 14px; }
+      #bossmagic { scroll-margin-top: 90px; }
+      @media (max-width: 850px) { .screens { grid-template-columns: 1fr 1fr; } .screens img { height: 110px; } }
+
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 14px; }
+      .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(8, 11, 20, 0.5); color: var(--muted); cursor: pointer; }
+      .tabs button:hover, .tabs button:focus-visible { color: #fff; }
+      .tabs button.on { color: #fff; background: rgba(97, 135, 210, 0.4); border-color: rgba(140, 175, 240, 0.5); }
+      .skins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+      .skins[data-panel="wands"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .skins[hidden] { display: none; }
+      .skins figure { margin: 0; padding: 14px 12px; text-align: center; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(circle at 50% 35%, rgba(97, 135, 178, 0.38), rgba(14, 20, 34, 0.86) 72%); }
+      .skins figure > img { width: 100%; height: 150px; object-fit: contain; display: block; }
+      .skins.wide figure { padding: 8px 8px 12px; }
+      .skins.wide figure > img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+      .skins figcaption { margin-top: 10px; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+      .skins small { display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+      .skins small img { width: 16px; height: 16px; image-rendering: pixelated; }
+      .skins small img + img, .skins small img:nth-of-type(2) { margin-left: 7px; }
+      .skins small.gift { color: #ffd98a; }
+      .rewards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+      .reward { padding: 18px 14px; text-align: center; border: 1px solid rgba(255, 217, 138, 0.25); border-radius: 18px; background: radial-gradient(circle at 50% 45%, rgba(178, 140, 70, 0.28), rgba(14, 20, 34, 0.86) 75%); }
+      .reward b { font-size: 18px; color: #ffd98a; }
+      .reward div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 12px 0; }
+      .reward img { width: 100%; height: 110px; object-fit: contain; }
+      .reward span { font-size: 13px; color: var(--muted); }
+      .lnk { color: #9fd0f5; text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 1000px) { .skins, .skins[data-panel="wands"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rewards { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 560px) { .skins, .skins[data-panel="wands"] { grid-template-columns: 1fr 1fr; gap: 8px; } .skins figure > img { height: 110px; } .reward { padding: 14px 8px; } .reward img { height: 74px; } }
+      .skins:not(.wide) figure > img, .reward img { background: none; border: 0; box-shadow: none; border-radius: 0; }
+
+      /* Фон из newPh/backgrond.png: почти без размытия, слева темнее ради текста */
+      body:before { background: linear-gradient(90deg, rgba(8, 12, 22, 0.72) 0%, rgba(8, 12, 22, 0.5) 45%, rgba(8, 12, 22, 0.22) 100%), url("img/background.webp") center/cover no-repeat; }
+      .bg-blur { background: rgba(8, 12, 22, 0.3); }
+      .bg-blur:before { display: none; }
+      .hero-art .float-tag { z-index: 2; }
+      @media (max-width: 850px) {
+        body:before { background: linear-gradient(180deg, rgba(8, 12, 22, 0.55), rgba(8, 12, 22, 0.72)), url("img/background.webp") 68% center/cover no-repeat; }
+        .hero-art .float-tag { left: 12px; bottom: 12px; padding: 8px 12px; }
+      }
+
+      .highlight.finale { display: grid; grid-template-columns: 1.25fr 1fr; gap: 34px; align-items: center; text-align: center; }
+      .finale-img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
+      @media (max-width: 850px) { .highlight.finale { grid-template-columns: 1fr; gap: 22px; } }
+
+      .nav-side { display: flex; align-items: center; gap: 10px; }
+      .nav-old { display: inline-flex; align-items: center; white-space: pre; padding: 11px 15px; border-radius: 12px; border: 1px solid rgba(160, 185, 240, 0.35); background: rgba(255, 255, 255, 0.06); font-size: 12px; font-weight: 800; color: #dbe2f0; transition: background 0.2s; }
+      .nav-old i { font-style: normal; }
+      .nav-old:hover, .nav-old:focus-visible { background: rgba(255, 255, 255, 0.14); color: #fff; }
+      .nav-cta, .nav .brand { white-space: nowrap; }
+      .nav-cta i { font-style: normal; }
+      .nav-cta .short { display: none; }
+      @media (max-width: 1240px) { .navlinks { gap: 15px; } }
+      @media (max-width: 1120px) { .navlinks { display: none; } }
+      @media (max-width: 560px) {
+        .nav { gap: 10px; }
+        .nav-side { gap: 7px; }
+        .nav-old { padding: 10px 11px; font-size: 10px; }
+        .nav-cta .full { display: none; }
+        .nav-cta .short { display: inline; }
+      }
+      @media (max-width: 440px) { .nav .brand > span:last-child { display: none; } }
+</style>
+  </head>
+  <body>
+<div aria-hidden="true" class="bg-blur"></div>
+<div aria-hidden="true" class="bg-dim"></div>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo-ph img-ph"><img src="https://unimice.ru/images/favicon.webp" alt="" /></span>
+      <span>MOUSE <b>MOON</b></span>
+    </a>
+    <nav class="navlinks">
+      <a href="#races">Расы</a><a href="#boss">Босс</a><a href="#pets">Питомцы</a><a href="#magic">Магия</a><a href="#screens">Экраны</a><a href="#style">Гардероб</a><a href="#life">На сервере</a><a href="#fixes">Исправления</a>
+    </nav>
+    <div class="nav-side"><a class="nav-old" href="https://ult1mathul3.github.io/mousemoon2/" target="_blank" rel="noopener" aria-label="Прошлое обновление 2.0"><i>ОБНОВЛЕНИЕ </i>2.0</a><a class="nav-cta" href="https://unimice.ru/servers/moon"><i class="full">ПРИСТУПИТЬ К ИГРЕ ↗</i><i class="short">ИГРАТЬ ↗</i></a></div>
+  </div>
+</header>
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><i></i> Третий сезон</div>
+        <h1>MOUSE MOON <span>3.0</span></h1>
+        <p class="lead">Две новые расы, дракон-колосс в вулкане, питомцы в рыцарских доспехах, Thaumcraft и собственный гардероб. Здесь то, что стоит знать до первого входа и чего не расскажет сама игра.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#overview">ЧТО НОВОГО <span>↓</span></a><a class="btn secondary" href="#rules">ВАЖНЫЕ ПРАВИЛА</a>
+        </div>
+        <div class="launch">
+          <img class="px" style="width:44px;height:44px;margin:0" src="img/i/caldera_heart.png" alt="" />
+          <div><small>СТАРТ СЕЗОНА</small><strong data-release>30 декабря · 18:00 МСК</strong></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="media-slot"><div><img src="img/hero.webp" width="1280" height="720" alt="Игрок в плаще из гардероба смотрит на дракона над ночным лесом" /></div></div>
+        <div class="float-tag">Ночь в <b>Старом лесу</b></div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap stats">
+    <div class="stat"><strong>2</strong><span>новые расы со своими навыками</span></div>
+    <div class="stat"><strong>5</strong><span>видов питомцев, 30 расцветок</span></div>
+    <div class="stat"><strong>129</strong><span>заданий по Astral Sorcery и Thaumcraft</span></div>
+    <div class="stat"><strong>158</strong><span>вещей в гардеробе</span></div>
+  </div>
+
+  <section class="section" id="overview">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Что нового</div>
+        <h2>Главное за минуту</h2>
+        <p>Нажмите на карточку, чтобы перейти к подробностям.</p>
+      </div>
+      <div class="feature-grid">
+        <a class="feature reveal" href="#races"><div class="ico"><img src="img/i/cursed_banana.png" alt="" /></div><h3>Обезьяны и эльфы</h3><p>Две новые фракции Vampirism рядом с вампирами, охотниками и оборотнями. У каждой свой облик, дерево навыков и свита.</p></a>
+        <a class="feature reveal" href="#boss"><div class="ico"><img src="img/i/caldera_heart.png" alt="" /></div><h3>Босс в вулкане</h3><p>Калдур спит в кратере среди диких драконов. Его броню почти не пробить, если не знать слабых мест.</p></a>
+        <a class="feature reveal" href="#pets"><div class="ico"><img src="img/i/mouselot_4.png" alt="" /></div><h3>Питомцы-рыцари</h3><p>К коту и псу присоединились мышь, крокодил и обезьяна. Их можно одеть, вооружить и позвать к себе.</p></a>
+        <a class="feature reveal" href="#magic"><div class="ico"><img src="img/i/thaumonomicon.png" alt="" /></div><h3>Thaumcraft и новая магия</h3><p>Перенесённый Thaumcraft 6, большое дополнение к Botania, пять школ заклинаний и переработанный Astral Sorcery.</p></a>
+        <a class="feature reveal" href="#style"><div class="ico"><img src="img/i/mouse_shard.png" alt="" /></div><h3>Гардероб</h3><p>Больше 130 крыльев, шапок, рюкзаков, питомцев и посохов. Часть открывается просто за время в игре.</p></a>
+        <a class="feature reveal" href="#life"><div class="ico"><img src="img/i/region_axe.png" alt="" /></div><h3>Приваты и обмен</h3><p>Три привата вместо двух, каждый до 150 000 блоков. Безопасный обмен и могилы, которые не ограбят.</p></a>
+        <a class="feature reveal" href="#screens"><div class="ico"><img src="img/i/remote.png" alt="" /></div><h3>Экраны на мане</h3><p>Телевизоры и проекторы показывают видео и картинки по ссылке прямо в мире. Питаются от Botania.</p></a>
+        <a class="feature reveal" href="#bossmagic"><div class="ico"><img src="img/i/burning_manuscript.png" alt="" /></div><h3>Заклинания боссов</h3><p>67 новых заклинаний по мотивам Cataclysm. Лучшие придётся вырвать у Игниса, Маледиктуса и Вестника.</p></a>
+        <a class="feature reveal" href="#fixes"><div class="ico"><img src="img/i/tome.png" alt="" /></div><h3>Работа над ошибками</h3><p>Меньше зависаний и вылетов, честные перки, а приваты защищают и от чужих заклинаний.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="races">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Дополнения к Vampirism</div>
+        <h2>Две новые расы</h2>
+        <p>Фракция у игрока одна. Если вы уже вампир, охотник или оборотень, сначала придётся излечиться. В обеих новых расах 10 уровней, а после них можно стать лордом и собрать свиту.</p>
+      </div>
+      <div class="pill-row reveal"><span class="pill">P · меню навыков</span><span class="pill">H · меню действий</span><span class="pill">Молоко отменяет превращение, пока оно не завершилось</span></div>
+
+      <article class="race">
+        <div class="race-top">
+          <div class="model"><img src="img/m/simian.webp" width="464" height="568" alt="Обезьяна-перевёртыш" loading="lazy" /></div>
+          <div>
+            <div class="kicker">Simian Curse</div>
+            <h3>Обезьяны-перевёртыши</h3>
+            <p>Быстрые бойцы, которые прыгают, лазают по стенам и висят на ветвях. Облик включается и выключается в меню действий, но сначала изучите навык <b>«Облик обезьяны»</b>.</p>
+            <p>В облике вы получаете до 4 дополнительных сердец, больше урона, скорости и дальности удара. Взамен быстрее тратится сытость, и на голодный желудок облик спадает.</p>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="box"><h4>Как стать обезьяной</h4><ul class="plain">
+            <li><img class="px" src="img/i/monkey_paw.png" alt="" loading="lazy" /><b>Через укус.</b> Удар проклятой обезьяны в джунглях заражает с шансом 15%. Проклятие созреет примерно за 5 минут.</li>
+            <li><img class="px" src="img/i/cursed_banana.png" alt="" loading="lazy" /><b>Проклятым бананом.</b> Он сработает за 20 секунд. Скрафтите его или найдите в сундуке святилища.</li></ul></div>
+          <div class="box"><h4>Как расти в уровне</h4>
+            <p>Найдите в джунглях <b>святилище с Идолом Царя обезьян</b>. Нажмите на идола, и он назовёт цену уровня: бананы, золотые бананы и другие дары. Соберите всё в инвентаре и нажмите ещё раз.</p>
+            <p>На 10 уровне золотой банан призовёт старейшину. Он даёт поручения и путь лорда.</p></div>
+          <div class="box"><h4>Сильные навыки</h4><ul>
+            <li>Высокий прыжок почти на 4 блока и мягкая посадка с высоты до 24.</li>
+            <li>Лазанье: просто идите в стену. Крадитесь, чтобы повиснуть.</li>
+            <li>«Прыжок по пальмам» рядом с листвой и брёвнами перезаряжается почти мгновенно.</li>
+            <li>«Клич вожака» усиливает стаю и ослабляет врагов вокруг.</li></ul></div>
+          <div class="box"><h4>Как вернуться в люди</h4>
+            <p><img class="px" src="img/i/humanity_elixir.png" alt="" loading="lazy" />Выпейте <b>Эликсир человечности</b>. Он бесформенный: бутылочка мёда, золотое яблоко, обезьянья лапа, золотой банан и слеза гаста.</p>
+            <p>Все уровни и навыки пропадут. Лапа выпадает с проклятых обезьян, бананы растут на пальмах в джунглях и на пляжах.</p></div>
+        </div>
+        <div class="shots n2"><figure><img src="img/shrine.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Святилище обезьян прячется в джунглях" /><figcaption>Святилище обезьян прячется в джунглях</figcaption></figure><figure><img src="img/monkeys.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Проклятая обезьяна и старейшина у идола" /><figcaption>Проклятая обезьяна и старейшина у идола</figcaption></figure></div>
+      </article>
+
+      <article class="race">
+        <div class="race-top">
+          <div class="model"><img src="img/m/elf.webp" width="321" height="587" alt="Лесной эльф" loading="lazy" style="max-height:330px;width:auto" /></div>
+          <div>
+            <div class="kicker">Sylvan Elves</div>
+            <h3>Лесные эльфы</h3>
+            <p>Мирный народ лучников. <b>Днём вы эльф ростом в один блок, ночью снова человек.</b> В Нижнем мире и Энде смены дня нет, поэтому там вы тоже человек.</p>
+            <p>Эльф быстрее и лучше стреляет, но боится огня: урон от него выше на четверть. На первом уровне у него на 3 сердца меньше, к десятому они возвращаются.</p>
+          </div>
+        </div>
+        <div class="cols">
+          <div class="box"><h4>Как стать эльфом</h4><ol>
+            <li>Найдите эльфийскую рощу. Её выдаёт огромное бирюзовое дерево в лесу, березняке или вишнёвой роще.</li>
+            <li><img class="px" src="img/i/radiant_sunberry.png" alt="" loading="lazy" />Соберите сияющую ягоду и 3 серебряных листа.</li>
+            <li>Приходите <b>днём</b> и нажмите ягодой на Сердце древа. Через 10 секунд роща вас примет.</li></ol></div>
+          <div class="box"><h4>Как расти в уровне</h4>
+            <p>Приносите дары тому же Сердцу древа, оно само перечислит нужное. На 10 уровне сияющая ягода позовёт старейшину с поручениями.</p>
+            <p>Вампиры, охотники и другие существа из фракций не трогают эльфа, пока он не нападёт первым.</p></div>
+          <div class="box"><h4>Сильные навыки</h4><ul>
+            <li>Тетива натягивается в полтора раза быстрее. С 10 блоков урон растёт, максимум на 60%.</li>
+            <li>«Слияние с лесом»: присядьте у растений на 2 секунды и станете невидимым.</li>
+            <li>«Цепкие корни» приковывают врагов вокруг на 4 секунды.</li>
+            <li>«Звёздный облик» возвращает эльфа ночью на 2 минуты.</li></ul></div>
+          <div class="box"><h4>Облик и выход</h4>
+            <p>Зелёный, белый, оранжевый и чёрный красители на Сердце древа меняют внешность. Осколок аметиста вернёт ваш скин, но с эльфийскими ушами.</p>
+            <p><img class="px" src="img/i/oblivion_draught.png" alt="" loading="lazy" /><b>Настой забвения</b> снова сделает вас человеком. Уровни и навыки пропадут.</p></div>
+        </div>
+        <div class="shots n2"><figure><img src="img/grove.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Эльфийская роща и Сердце древа" /><figcaption>Эльфийская роща и Сердце древа</figcaption></figure><figure><img src="img/elves.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Лесные стражи и старейшина" /><figcaption>Лесные стражи и старейшина</figcaption></figure></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="boss">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Дополнение к Book of Dragons</div>
+        <h2>Калдур, Пепельный Колосс</h2>
+        <p>В обычном мире появились вулканы. В кратере живут девять диких драконов и босс с запасом в 400 сердец.</p>
+      </div>
+      <div class="bossline">
+        <div class="model"><img src="img/m/kaldur.webp" width="1121" height="535" alt="Модель Калдура" loading="lazy" /></div>
+        <div class="box"><h4>Где искать</h4>
+          <p>Равнины, пустыни, саванны, бесплодные земли, снежные равнины, выветренные холмы и каменные пики. Вулкан высокий, его видно издалека.</p>
+          <p>Калдур замечает игрока за 96 блоков, а ближе 40 чует даже сквозь стены. Он может выйти из логова в погоню и ломает преграды, но не в приватах. На деревнях и крупных постройках вулканы не появляются.</p></div>
+      </div>
+      <div class="cols">
+        <div class="box"><h4>Как его победить</h4><ul>
+          <li><b>Бейте по кристаллу на спине.</b> Он уязвим всегда.</li>
+          <li><b>Ждите, пока раскроется грудь.</b> Ядро открыто, когда босс втягивает воздух, перегрелся после пламени или оглушён.</li>
+          <li>По остальной броне проходит лишь 30% урона.</li>
+          <li><b>Берите с собой дракона.</b> Драконы и их всадники бьют вдвое больнее.</li>
+          <li>За один удар снимается не больше 8% здоровья, так что убить его одним ударом нельзя.</li></ul></div>
+        <div class="box"><h4>Чего бояться</h4><ul>
+          <li>Вдох тянет к пасти всех, кто стоит в конусе перед ней, до 34 блоков. Уходите вбок или за укрытие.</li>
+          <li>Следом идёт струя пламени на 30 блоков. Щит от неё не спасает.</li>
+          <li>Вблизи он кусает, бьёт хвостом и сотрясает землю.</li></ul></div>
+        <div class="box"><h4>Награда</h4><table class="tbl">
+          <tr><td><img class="px" src="img/i/caldera_heart.png" alt="" loading="lazy" />Сердце Кальдеры</td><td>1</td></tr>
+          <tr><td>Незеритовый лом</td><td>3–6</td></tr>
+          <tr><td>Алмазы</td><td>8–16</td></tr>
+          <tr><td>Осколки аметиста</td><td>12–24</td></tr></table></div>
+        <div class="box"><h4>Сердце Кальдеры</h4>
+          <p>Нажмите правой кнопкой, и вы вместе со своим драконом получите огнестойкость на 45 секунд, силу на 20 и регенерацию на 8. Перезарядка 90 секунд, предмет не расходуется.</p></div>
+      </div>
+      <div class="shots n3"><figure><img src="img/volcano.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Вулкан снаружи" /><figcaption>Вулкан снаружи</figcaption></figure><figure><img src="img/lair.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Логово сверху, кристалл на спине босса" /><figcaption>Логово сверху, кристалл на спине босса</figcaption></figure><figure><img src="img/kaldur2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Калдур среди лавы и лазурного огня" /><figcaption>Калдур среди лавы и лазурного огня</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="pets">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Animights</div>
+        <h2>Питомцы-рыцари</h2>
+        <p>Нажмите <b>Великой эссенцией</b> на обычного зверя, и он станет рыцарем. Мышь, крокодил и обезьяна появились в этом сезоне, коту и псу добавили расцветок.</p>
+      </div>
+      <div class="petgrid">
+        <div class="pet reveal"><div class="model"><img src="img/m/pet_catwain.webp" alt="Катвейн" loading="lazy" /></div><h3>Катвейн</h3><p>Из кошки. Боец без слабых мест.</p><div class="skins"><img src="img/i/catwain_0.png" alt="" loading="lazy" /><img src="img/i/catwain_1.png" alt="" loading="lazy" /><img src="img/i/catwain_2.png" alt="" loading="lazy" /><img src="img/i/catwain_3.png" alt="" loading="lazy" /><img src="img/i/catwain_4.png" alt="" loading="lazy" /><img src="img/i/catwain_5.png" alt="" loading="lazy" /><img src="img/i/catwain_6.png" alt="" loading="lazy" /><img src="img/i/catwain_7.png" alt="" loading="lazy" /></div></div>
+        <div class="pet reveal"><div class="model"><img src="img/m/pet_canito.webp" alt="Канито" loading="lazy" /></div><h3>Канито</h3><p>Из волка. Боец без слабых мест.</p><div class="skins"><img src="img/i/canito_0.png" alt="" loading="lazy" /><img src="img/i/canito_1.png" alt="" loading="lazy" /><img src="img/i/canito_2.png" alt="" loading="lazy" /><img src="img/i/canito_3.png" alt="" loading="lazy" /><img src="img/i/canito_4.png" alt="" loading="lazy" /><img src="img/i/canito_5.png" alt="" loading="lazy" /><img src="img/i/canito_6.png" alt="" loading="lazy" /></div></div>
+        <div class="pet reveal"><div class="model"><img src="img/m/pet_mouselot.webp" alt="Мышелот" loading="lazy" /></div><h3>Мышелот</h3><p>Из кролика. Быстрый, уворачивается от 25% атак.</p><div class="skins"><img src="img/i/mouselot_0.png" alt="" loading="lazy" /><img src="img/i/mouselot_1.png" alt="" loading="lazy" /><img src="img/i/mouselot_2.png" alt="" loading="lazy" /><img src="img/i/mouselot_3.png" alt="" loading="lazy" /><img src="img/i/mouselot_4.png" alt="" loading="lazy" /></div></div>
+        <div class="pet reveal"><div class="model"><img src="img/m/pet_crocival.webp" alt="Крокиваль" loading="lazy" /></div><h3>Крокиваль</h3><p>Из черепахи. Толстая чешуя, дышит под водой, укус замедляет.</p><div class="skins"><img src="img/i/crocival_0.png" alt="" loading="lazy" /><img src="img/i/crocival_1.png" alt="" loading="lazy" /><img src="img/i/crocival_2.png" alt="" loading="lazy" /><img src="img/i/crocival_3.png" alt="" loading="lazy" /><img src="img/i/crocival_4.png" alt="" loading="lazy" /></div></div>
+        <div class="pet reveal"><div class="model"><img src="img/m/pet_macahad.webp" alt="Макахад" loading="lazy" /></div><h3>Макахад</h3><p>Из оцелота. Прыгает на врагов и не боится падений.</p><div class="skins"><img src="img/i/macahad_0.png" alt="" loading="lazy" /><img src="img/i/macahad_1.png" alt="" loading="lazy" /><img src="img/i/macahad_2.png" alt="" loading="lazy" /><img src="img/i/macahad_3.png" alt="" loading="lazy" /><img src="img/i/macahad_4.png" alt="" loading="lazy" /></div></div>
+      </div>
+      <div class="cols three">
+        <div class="box"><h4>Где взять эссенцию</h4><p><img class="px" src="img/i/great_essence.png" alt="" loading="lazy" />Великая эссенция падает с враждебных мобов с шансом 5%. Ещё её собирают из 4 малых, а тотем бессмертия превращается сразу в 12 штук.</p></div>
+        <div class="box"><h4>Меню питомцев</h4><p>Откройте инвентарь и нажмите на <b>лапку слева вверху</b>. Там меняют имя, расцветку, броню и оружие. Подойдёт обычная броня, меч, топор, лук или арбалет.</p></div>
+        <div class="box"><h4>Приказы</h4><p><b>Сидеть, За мной</b> или <b>Охранять</b>: на страже питомец обходит место в радиусе 12 блоков. Тотем в отдельном слоте спасёт его от гибели. Отставшего можно позвать кнопкой.</p></div>
+      </div>
+      <div class="shots n2"><figure><img src="img/pets.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="CavTv, далматин, лунная мышь, обсидиановый крокодил и золотистая обезьяна" /><figcaption>CavTv, далматин, лунная мышь, обсидиановый крокодил и золотистая обезьяна</figcaption></figure><figure><img src="img/pets_menu.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Меню питомцев внутри инвентаря" /><figcaption>Меню питомцев внутри инвентаря</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section" id="magic">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Магия сезона</div>
+        <h2>С чего начать</h2>
+        <p>В книге заданий появились большие вкладки: 70 заданий по Thaumcraft и 59 по Astral Sorcery. Они ведут от первого кристалла до самых сложных вещей.</p>
+      </div>
+
+      <div class="block">
+        <div class="kicker">Перенесено для Mouse Moon</div>
+        <h3>Thaumcraft Revised</h3>
+        <p>Thaumcraft 6 с големами, наполнением, линзами, эссенцией и потусторонними тайнами теперь работает на нашей версии игры.</p>
+        <div class="cols">
+          <div class="box"><h4>Первые шаги</h4><ol>
+            <li><img class="px" src="img/i/crystal_essence.png" alt="" loading="lazy" />Подберите магические кристаллы и <b>лягте спать</b>. Утром в инвентаре будет записка с подсказкой.</li>
+            <li><img class="px" src="img/i/salis_mundus.png" alt="" loading="lazy" />Сделайте пыль Salis Mundus и нажмите ею по книжному шкафу.</li>
+            <li><img class="px" src="img/i/thaumonomicon.png" alt="" loading="lazy" />Шкаф станет Таумономиконом, главным справочником мода.</li></ol></div>
+          <div class="box"><h4>Осторожно, порча</h4>
+            <p>Отходы магии копятся в ауре. Если их слишком много, открываются разломы и расползается порча. Она захватывает землю до 32 блоков от своего семени.</p>
+            <p>Запретные знания копят <b>искажение</b>: видения, болезни и странные гости. Временное пройдёт само, постоянное останется.</p></div>
+        </div>
+        <div class="shots n2"><figure><img src="img/thaum.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Алтарь наполнения днём" /><figcaption>Алтарь наполнения днём</figcaption></figure><figure><img src="img/thaum_dusk.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Он же на закате" /><figcaption>Он же на закате</figcaption></figure></div>
+      </div>
+
+      <div class="block">
+        <div class="kicker">Большая переработка</div>
+        <h3>Astral Sorcery</h3>
+        <p>Развитие в моде устроено по-новому, поэтому опыт прошлого сезона поможет не во всём. Старых ритуальных пьедесталов больше нет, их заменили люмены, фокусы и артефакты.</p>
+        <div class="cols">
+          <div class="box"><h4>Как начать</h4><p><img class="px" src="img/i/tome.png" alt="" loading="lazy" />Соберите Астральный том из книги, пергамента и трёх аквамаринов.</p><p>Ночью бросьте верстак и четыре мрамора под свет фокальной точки, и они станут первым алтарём. Он сам собирает свет, если над ним открытое небо.</p></div>
+          <div class="box"><h4>Как провести свет</h4><p><img class="px" src="img/i/linking_tool.png" alt="" loading="lazy" />Связующим инструментом нажмите по источнику, затем по цели. Одна связь тянется до 16 блоков. У линзы она одна, у призмы и кристалла до четырёх.</p><p>Присядьте и нажмите по источнику, чтобы снять все связи. Луч умеет менять и блоки: песок станет глиной, а железная руда рудой старметалла.</p></div>
+        </div>
+        <div class="shots n2"><figure><img src="img/astral.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Радужный алтарь, последняя ступень" /><figcaption>Радужный алтарь, последняя ступень</figcaption></figure><figure><img src="img/astral_dusk.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Тот же алтарь на закате" /><figcaption>Тот же алтарь на закате</figcaption></figure></div>
+      </div>
+
+      <div class="block">
+        <div class="kicker">Botania выросла</div>
+        <h3>Mana Ascension и ExtraBotany</h3>
+        <p>Собственное дополнение сервера продолжает Botania с того места, где обычных бассейнов уже не хватает. Внутри него перенесённый ExtraBotany с реликвиями, бронёй, щитами и боссами. Рядом появились MythicBotany и Botanic Additions.</p>
+        <div class="cols">
+          <div class="box"><h4>Что даёт Mana Ascension</h4><ul>
+            <li>Четыре ступени бассейнов, распространителей и искр. Они мощнее обычных в 8, 32, 64 и 128 раз.</li>
+            <li>Квантовый буфер на 1,24 млрд маны. Берёт ману сверху, отдаёт вбок и вниз, при поломке ничего не теряет.</li>
+            <li>Мана-зарядник ставится на бассейн. С четырьмя ускорителями он работает в 8 раз быстрее.</li></ul></div>
+          <div class="box"><h4>Необычные цветы</h4><ul>
+            <li><b>Сонная лилия</b> вырабатывает ману, пока рядом кто-то стоит без дела.</li>
+            <li><b>Надзиратель</b> получает её от жителей с профессией.</li>
+            <li><b>Восстановитель крови</b> кормит вампиров.</li>
+            <li><b>Убийца леди</b> помогает в бою со Стражем Гайи, но последний удар оставляет вам.</li></ul></div>
+        </div>
+        <div class="shots n1"><figure><img src="img/mana.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Новые бассейны, распространители, буфер и цветы" /><figcaption>Новые бассейны, распространители, буфер и цветы</figcaption></figure></div>
+      </div>
+
+      <div class="block">
+        <div class="kicker">Дополнение к Iron's Spells</div>
+        <h3>Пять небесных столпов</h3>
+        <p>Пять новых школ магии. У каждой свои заклинания, постройка в мире и хозяин, которого придётся победить.</p>
+        <div class="cols three">
+          <div class="box"><h4><img class="px" src="img/i/the_thirteenth_hour.png" alt="" loading="lazy" />Хрономантия</h4><p>Замедление, перемотка и поля стазиса. Башню стережёт Хоролог.</p></div>
+          <div class="box"><h4><img class="px" src="img/i/edens_last_benediction.png" alt="" loading="lazy" />Цветоплетение</h4><p>Лечение, лозы и дождь лепестков. Хозяйка — Плачущая Садовница.</p></div>
+          <div class="box"><h4><img class="px" src="img/i/eternal_slumber.png" alt="" loading="lazy" />Онейромантия</h4><p>Сны, туман и кошмары наяву. В замке ждёт Хранитель снов.</p></div>
+          <div class="box"><h4><img class="px" src="img/i/unravel.png" alt="" loading="lazy" />Расплетение</h4><p>Нити, швы и чужой импульс. Библиотека принадлежит шуту Мерритреду.</p></div>
+          <div class="box"><h4><img class="px" src="img/i/heavens_final_symphony.png" alt="" loading="lazy" />Резонанс</h4><p>Оружие здесь — музыка. Башней правит Маэстро Безмолвного зала.</p></div>
+        </div>
+      </div>
+
+      <div class="block" id="bossmagic">
+        <div class="kicker">Cataclysm: Spellbooks</div>
+        <h3>Заклинания боссов</h3>
+        <p>Ещё одно дополнение к Iron's Spells: 67 заклинаний, новые посохи, книги и броня магов. Появились две школы, <b>Бездна</b> и <b>Техномантия</b>.</p>
+        <div class="cols">
+          <div class="box"><h4>Как открыть лучшие заклинания</h4>
+            <p>Заклинания трёх боссов нельзя найти в сундуках, их создают в кузнице свитков. Для этого в инвентаре должен лежать нужный предмет:</p>
+            <ul class="plain">
+              <li><img class="px" src="img/i/burning_manuscript.png" alt="" loading="lazy" /><b>Горящая рукопись</b> открывает заклинания Игниса.</li>
+              <li><img class="px" src="img/i/frozen_tablet.png" alt="" loading="lazy" /><b>Замёрзшая скрижаль</b> открывает заклинания Маледиктуса.</li>
+              <li><img class="px" src="img/i/strange_disc.png" alt="" loading="lazy" /><b>Странный диск</b> открывает заклинания Вестника. Выпадает с него самого.</li></ul></div>
+          <div class="box"><h4>Где их взять</h4>
+            <p>Рукопись и скрижаль собирают из 8 фрагментов и фрагмента древних знаний. За победу босс даёт от 2 до 6 своих фрагментов с шансом 80%, так что одного боя не хватит.</p>
+            <h4 style="margin-top:18px">Чем выбрать школу</h4>
+            <p>В кузнице свитков положите кристаллизованный коралл для Бездны или редстоун для Техномантии.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="screens">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">WaterFrames и ManaFrames</div>
+        <h2>Экраны на мане</h2>
+        <p>Повесьте дома телевизор и смотрите видео вместе с друзьями. Подойдёт ссылка на YouTube, трансляцию Twitch или картинку. Вместо электричества экран берёт ману из Botania.</p>
+      </div>
+      <div class="screens reveal">
+        <figure><img src="img/m/scr_tv.webp" alt="Телевизор" loading="lazy" /><figcaption>Телевизор</figcaption></figure>
+        <figure><img src="img/m/scr_big_tv.webp" alt="Большой телевизор" loading="lazy" /><figcaption>Большой телевизор</figcaption></figure>
+        <figure><img src="img/m/scr_projector.webp" alt="Проектор" loading="lazy" /><figcaption>Проектор</figcaption></figure>
+        <figure><img src="img/m/scr_speaker.webp" alt="Мана-колонка" loading="lazy" /><figcaption>Мана-колонка</figcaption></figure>
+      </div>
+      <div class="cols">
+        <div class="box"><h4>Как включить</h4><ol>
+          <li>Начните с рамы, её делают на руническом алтаре. Из неё получаются телевизор и проектор.</li>
+          <li>Поставьте экран и бассейн маны <b>не дальше 3 блоков</b> от него. Можно направить на экран распространитель.</li>
+          <li>Нажмите на экран правой кнопкой, вставьте ссылку и сохраните.</li></ol></div>
+        <div class="box"><h4>Сколько тратит</h4>
+          <p>20 маны в секунду и ещё 2 за каждый квадратный блок картинки. Экрану 4 на 3 блока полного бассейна хватит больше чем на 6 часов.</p>
+          <p>На паузе расход вчетверо меньше. Если рядом никого нет, экран засыпает и ману не тратит.</p></div>
+        <div class="box"><h4>Экран погас</h4>
+          <p>Значит, кончилась мана. Пополните бассейн, и видео продолжится с того же места. Ссылку заново вводить не нужно.</p></div>
+        <div class="box"><h4>Звук и пульт</h4>
+          <p>Колонка в пределах 12 блоков прибавляет экрану половину громкости и 8 блоков слышимости. Работает до четырёх колонок, каждая берёт 5 маны в секунду.</p>
+          <p><img class="px" src="img/i/remote.png" alt="" loading="lazy" />Пульт привяжите к экрану, нажав по нему правой кнопкой с Shift. Он действует за 32 блока.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="style">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Новый вид</div>
+        <h2>Гардероб и снаряжение</h2>
+        <p>Инвентарь, меню и загрузка получили общий стиль. Гардероб, древо навыков, приваты и питомцы открываются прямо из инвентаря, а новости сервера видны в главном меню.</p>
+      </div>
+      <div class="cols">
+        <div class="box"><h4><img class="px" src="img/i/w_coin.png" alt="" loading="lazy" />Мышкоины</h4><p>6 монет за каждую минуту активной игры, около 360 в час. Если 5 минут не поворачивать камеру, начисление остановится. Вагонетка и зажатая клавиша не помогут.</p>
+          <h4 style="margin-top:18px"><img class="px" src="img/i/mouse_shard.png" alt="" loading="lazy" />Осколки Мышости</h4><p>Выпадают за обычные занятия. Покупки оплачиваются осколками из инвентаря, сундуки не считаются.</p></div>
+        <div class="box"><h4>Шанс найти осколок</h4><table class="tbl">
+          <tr><td>Боссы</td><td>всегда, 6–12</td></tr>
+          <tr><td>Древние обломки</td><td>35%</td></tr>
+          <tr><td>Алмазная и изумрудная руда</td><td>15%</td></tr>
+          <tr><td>Другая руда, враждебные мобы</td><td>5%</td></tr>
+          <tr><td>Зрелый урожай</td><td>2%</td></tr>
+          <tr><td>Деревья, мирные мобы</td><td>1,5%</td></tr></table></div>
+      </div>
+      <p class="notice">Осколки не дают руда и брёвна, которые поставил игрок, руда с шёлковым касанием и мобы из спавнера. Шанс можно поднять талантами: их 16, вкладка есть в гардеробе.</p>
+      <div class="block" id="skins">
+        <div class="kicker">Wardrobe 2.5</div>
+        <h3>72 новых предмета</h3>
+        <p>По 10 новинок в каждом разделе и новый раздел с палочками и посохами. Гардероб открывается на K. За покупку платят и мышкоинами, и осколками.</p>
+        <div class="tabs" role="group" aria-label="Разделы гардероба"><button type="button" data-tab="hats" class="on" aria-pressed="true">Шапки</button><button type="button" data-tab="backpacks" aria-pressed="false">Рюкзаки</button><button type="button" data-tab="wings" aria-pressed="false">Крылья</button><button type="button" data-tab="overhead" aria-pressed="false">Над головой</button><button type="button" data-tab="pets" aria-pressed="false">Питомцы</button><button type="button" data-tab="wands" aria-pressed="false">Палочки и посохи</button><button type="button" data-tab="themes" aria-pressed="false">Темы</button></div>
+        <div class="skins" data-panel="hats"><figure><img src="img/w/jack_pumpkin.webp" alt="Тыква Джека" title="Хэллоуин на всю голову: ухмыляется и мерцает изнутри." loading="lazy" /><figcaption>Тыква Джека<small><img src="img/i/w_coin.png" alt="Мышкоины" />460<img src="img/i/mouse_shard.png" alt="Осколки" />95</small></figcaption></figure><figure><img src="img/w/witch_hat.webp" alt="Шляпа ведьмы" title="С неё свисает паучок и смотрит, кто мимо идёт." loading="lazy" /><figcaption>Шляпа ведьмы<small><img src="img/i/w_coin.png" alt="Мышкоины" />340<img src="img/i/mouse_shard.png" alt="Осколки" />80</small></figcaption></figure><figure><img src="img/w/reindeer_antlers.webp" alt="Рога с гирляндой" title="Оленьи рога, на которых уже зажгли огоньки." loading="lazy" /><figcaption>Рога с гирляндой<small><img src="img/i/w_coin.png" alt="Мышкоины" />220<img src="img/i/mouse_shard.png" alt="Осколки" />60</small></figcaption></figure><figure><img src="img/w/xmas_tree_hat.webp" alt="Ёлочка" title="Наряженная ёлка прямо на макушке. Звезда крутится." loading="lazy" /><figcaption>Ёлочка<small><img src="img/i/w_coin.png" alt="Мышкоины" />520<img src="img/i/mouse_shard.png" alt="Осколки" />100</small></figcaption></figure><figure><img src="img/w/ushanka.webp" alt="Ушанка" title="Тёплая, с завязками. Уши болтаются на бегу." loading="lazy" /><figcaption>Ушанка<small><img src="img/i/w_coin.png" alt="Мышкоины" />180<img src="img/i/mouse_shard.png" alt="Осколки" />55</small></figcaption></figure><figure><img src="img/w/bunny_ears.webp" alt="Кроличьи ушки" title="Весенний ободок с цветами. Кончики сгибаются на ходу." loading="lazy" /><figcaption>Кроличьи ушки<small><img src="img/i/w_coin.png" alt="Мышкоины" />280<img src="img/i/mouse_shard.png" alt="Осколки" />70</small></figcaption></figure><figure><img src="img/w/chef_hat.webp" alt="Колпак повара" title="Сверху жарится глазунья: заказ почти готов." loading="lazy" /><figcaption>Колпак повара<small><img src="img/i/w_coin.png" alt="Мышкоины" />190<img src="img/i/mouse_shard.png" alt="Осколки" />55</small></figcaption></figure><figure><img src="img/w/astronaut_helmet.webp" alt="Шлем космонавта" title="Забрало поднято, маячок мигает, связь с Луной есть." loading="lazy" /><figcaption>Шлем космонавта<small><img src="img/i/w_coin.png" alt="Мышкоины" />880<img src="img/i/mouse_shard.png" alt="Осколки" />140</small></figcaption></figure><figure><img src="img/w/ice_crown.webp" alt="Корона зимы" title="Лёд не тает, снежинки кружат. Для королей декабря." loading="lazy" /><figcaption>Корона зимы<small><img src="img/i/w_coin.png" alt="Мышкоины" />920<img src="img/i/mouse_shard.png" alt="Осколки" />145</small></figcaption></figure><figure><img src="img/w/time_crown.webp" alt="Венец времени" title="Часы на нём идут. Даётся тем, кто провёл в мире 20 часов." loading="lazy" /><figcaption>Венец времени<small class="gift">20 часов в игре</small></figcaption></figure></div><div class="skins" data-panel="backpacks"><figure><img src="img/w/snowman_pack.webp" alt="Снеговик" title="Едет на спине, машет ветками всем позади." loading="lazy" /><figcaption>Снеговик<small><img src="img/i/w_coin.png" alt="Мышкоины" />480<img src="img/i/mouse_shard.png" alt="Осколки" />95</small></figcaption></figure><figure><img src="img/w/coffin_pack.webp" alt="Говорящий гроб" title="Крышка то и дело приоткрывается. Там кто-то есть." loading="lazy" /><figcaption>Говорящий гроб<small><img src="img/i/w_coin.png" alt="Мышкоины" />820<img src="img/i/mouse_shard.png" alt="Осколки" />135</small></figcaption></figure><figure><img src="img/w/sled_pack.webp" alt="Санки" title="Подарки привязаны, мишка держится сам." loading="lazy" /><figcaption>Санки<small><img src="img/i/w_coin.png" alt="Мышкоины" />360<img src="img/i/mouse_shard.png" alt="Осколки" />80</small></figcaption></figure><figure><img src="img/w/cauldron_pack.webp" alt="Ведьмин котёл" title="Зелье кипит, ложка мешает сама. Не пробовать." loading="lazy" /><figcaption>Ведьмин котёл<small><img src="img/i/w_coin.png" alt="Мышкоины" />560<img src="img/i/mouse_shard.png" alt="Осколки" />105</small></figcaption></figure><figure><img src="img/w/cake_pack.webp" alt="Праздничный торт" title="Два яруса, пять свечей. Загадывайте желание на бегу." loading="lazy" /><figcaption>Праздничный торт<small><img src="img/i/w_coin.png" alt="Мышкоины" />340<img src="img/i/mouse_shard.png" alt="Осколки" />75</small></figcaption></figure><figure><img src="img/w/gramophone_pack.webp" alt="Граммофон" title="Пластинка крутится, из трубы летят ноты." loading="lazy" /><figcaption>Граммофон<small><img src="img/i/w_coin.png" alt="Мышкоины" />500<img src="img/i/mouse_shard.png" alt="Осколки" />100</small></figcaption></figure><figure><img src="img/w/book_pack.webp" alt="Стопка фолиантов" title="Пять томов, перо, чернила и ни минуты без чтения." loading="lazy" /><figcaption>Стопка фолиантов<small><img src="img/i/w_coin.png" alt="Мышкоины" />210<img src="img/i/mouse_shard.png" alt="Осколки" />60</small></figcaption></figure><figure><img src="img/w/clock_pack.webp" alt="Часы с кукушкой" title="Маятник качается, кукушка выглядывает. Награда за 8 часов игры." loading="lazy" /><figcaption>Часы с кукушкой<small class="gift">8 часов в игре</small></figcaption></figure><figure><img src="img/w/cactus_pack.webp" alt="Кактус в горшке" title="Обниматься со спины не рекомендуется." loading="lazy" /><figcaption>Кактус в горшке<small><img src="img/i/w_coin.png" alt="Мышкоины" />160<img src="img/i/mouse_shard.png" alt="Осколки" />55</small></figcaption></figure><figure><img src="img/w/rocket_pack.webp" alt="Связка ракет" title="Салют всегда с собой. Фитили искрят, но не догорают." loading="lazy" /><figcaption>Связка ракет<small><img src="img/i/w_coin.png" alt="Мышкоины" />380<img src="img/i/mouse_shard.png" alt="Осколки" />80</small></figcaption></figure></div><div class="skins" data-panel="wings"><figure><img src="img/w/bone_wings.webp" alt="Костяные крылья" title="Немного скрипят, зато перья не выпадают." loading="lazy" /><figcaption>Костяные крылья<small><img src="img/i/w_coin.png" alt="Мышкоины" />600<img src="img/i/mouse_shard.png" alt="Осколки" />105</small></figcaption></figure><figure><img src="img/w/snowflake_wings.webp" alt="Крылья снежной королевы" title="Каждая снежинка своя. Почти каждая." loading="lazy" /><figcaption>Крылья снежной королевы<small><img src="img/i/w_coin.png" alt="Мышкоины" />960<img src="img/i/mouse_shard.png" alt="Осколки" />150</small></figcaption></figure><figure><img src="img/w/fir_wings.webp" alt="Еловые крылья" title="Пахнут хвоей и мандаринами. Гирлянда уже горит." loading="lazy" /><figcaption>Еловые крылья<small><img src="img/i/w_coin.png" alt="Мышкоины" />640<img src="img/i/mouse_shard.png" alt="Осколки" />110</small></figcaption></figure><figure><img src="img/w/sakura_wings.webp" alt="Ветви сакуры" title="Цветут круглый год и роняют лепестки." loading="lazy" /><figcaption>Ветви сакуры<small><img src="img/i/w_coin.png" alt="Мышкоины" />620<img src="img/i/mouse_shard.png" alt="Осколки" />110</small></figcaption></figure><figure><img src="img/w/dragonfly_wings.webp" alt="Крылья стрекозы" title="Дрожат так быстро, что слышно жужжание. Почти." loading="lazy" /><figcaption>Крылья стрекозы<small><img src="img/i/w_coin.png" alt="Мышкоины" />440<img src="img/i/mouse_shard.png" alt="Осколки" />85</small></figcaption></figure><figure><img src="img/w/raven_wings.webp" alt="Крылья ворона" title="Чёрные перья с синим отливом. Кар." loading="lazy" /><figcaption>Крылья ворона<small><img src="img/i/w_coin.png" alt="Мышкоины" />660<img src="img/i/mouse_shard.png" alt="Осколки" />110</small></figcaption></figure><figure><img src="img/w/spider_legs.webp" alt="Паучьи лапы" title="Восемь лап за спиной. Соседи станут вежливее." loading="lazy" /><figcaption>Паучьи лапы<small><img src="img/i/w_coin.png" alt="Мышкоины" />980<img src="img/i/mouse_shard.png" alt="Осколки" />150</small></figcaption></figure><figure><img src="img/w/neon_wings.webp" alt="Неоновые крылья" title="Две светящиеся трубки и ноль вопросов. Меняют цвет." loading="lazy" /><figcaption>Неоновые крылья<small><img src="img/i/w_coin.png" alt="Мышкоины" />700<img src="img/i/mouse_shard.png" alt="Осколки" />115</small></figcaption></figure><figure><img src="img/w/sail_wings.webp" alt="Крылья-паруса" title="Для тех, кому и на суше нужен попутный ветер." loading="lazy" /><figcaption>Крылья-паруса<small><img src="img/i/w_coin.png" alt="Мышкоины" />430<img src="img/i/mouse_shard.png" alt="Осколки" />85</small></figcaption></figure><figure><img src="img/w/seraph_wings.webp" alt="Крылья серафима" title="Шесть крыльев и сияние. Награда за 100 часов игры." loading="lazy" /><figcaption>Крылья серафима<small class="gift">100 часов в игре</small></figcaption></figure></div><div class="skins" data-panel="overhead"><figure><img src="img/w/big_snowflake.webp" alt="Ледяная снежинка" title="Большая, ровная и никогда не тает." loading="lazy" /><figcaption>Ледяная снежинка<small><img src="img/i/w_coin.png" alt="Мышкоины" />380<img src="img/i/mouse_shard.png" alt="Осколки" />80</small></figcaption></figure><figure><img src="img/w/witch_moon.webp" alt="Ночь ведьм" title="Месяц в шляпе и три летучие мыши на службе." loading="lazy" /><figcaption>Ночь ведьм<small><img src="img/i/w_coin.png" alt="Мышкоины" />560<img src="img/i/mouse_shard.png" alt="Осколки" />105</small></figcaption></figure><figure><img src="img/w/xmas_bauble.webp" alt="Новогодний шар" title="Качается на еловой ветке, будто только что с ёлки." loading="lazy" /><figcaption>Новогодний шар<small><img src="img/i/w_coin.png" alt="Мышкоины" />240<img src="img/i/mouse_shard.png" alt="Осколки" />65</small></figcaption></figure><figure><img src="img/w/disco_ball.webp" alt="Диско-шар" title="Танцпол там, где стоите вы." loading="lazy" /><figcaption>Диско-шар<small><img src="img/i/w_coin.png" alt="Мышкоины" />540<img src="img/i/mouse_shard.png" alt="Осколки" />100</small></figcaption></figure><figure><img src="img/w/hourglass.webp" alt="Песочные часы" title="Песок ещё сыплется. Награда за 8 часов игры." loading="lazy" /><figcaption>Песочные часы<small class="gift">8 часов в игре</small></figcaption></figure><figure><img src="img/w/cheese_moon.webp" alt="Сырная луна" title="Мышонок долетел первым и уже поставил флаг." loading="lazy" /><figcaption>Сырная луна<small><img src="img/i/w_coin.png" alt="Мышкоины" />640<img src="img/i/mouse_shard.png" alt="Осколки" />200</small></figcaption></figure><figure><img src="img/w/chandelier.webp" alt="Люстра" title="Пять свечей и хрусталь. В пещере сразу уютнее." loading="lazy" /><figcaption>Люстра<small><img src="img/i/w_coin.png" alt="Мышкоины" />420<img src="img/i/mouse_shard.png" alt="Осколки" />85</small></figcaption></figure><figure><img src="img/w/firework_burst.webp" alt="Залп салюта" title="Вспыхивает над головой снова и снова." loading="lazy" /><figcaption>Залп салюта<small><img src="img/i/w_coin.png" alt="Мышкоины" />860<img src="img/i/mouse_shard.png" alt="Осколки" />140</small></figcaption></figure><figure><img src="img/w/gift_parachute.webp" alt="Посылка с неба" title="Подарок спускается, но всё никак не приземлится." loading="lazy" /><figcaption>Посылка с неба<small><img src="img/i/w_coin.png" alt="Мышкоины" />400<img src="img/i/mouse_shard.png" alt="Осколки" />85</small></figcaption></figure><figure><img src="img/w/black_hole.webp" alt="Чёрная дыра" title="Поглощает свет и свободное время. Награда за 100 часов игры." loading="lazy" /><figcaption>Чёрная дыра<small class="gift">100 часов в игре</small></figcaption></figure></div><div class="skins" data-panel="pets"><figure><img src="img/w/reindeer.webp" alt="Оленёнок" title="Красный нос светится, бубенчик звенит. Дорогу домой найдёт." loading="lazy" /><figcaption>Оленёнок<small><img src="img/i/w_coin.png" alt="Мышкоины" />520<img src="img/i/mouse_shard.png" alt="Осколки" />100</small></figcaption></figure><figure><img src="img/w/snowman_pet.webp" alt="Снеговичок" title="Маленький, но обниматься готов. Летом тоже не тает." loading="lazy" /><figcaption>Снеговичок<small><img src="img/i/w_coin.png" alt="Мышкоины" />340<img src="img/i/mouse_shard.png" alt="Осколки" />75</small></figcaption></figure><figure><img src="img/w/pumpkin_imp.webp" alt="Тыквенный дух" title="Бродит с фонарём и просит конфет." loading="lazy" /><figcaption>Тыквенный дух<small><img src="img/i/w_coin.png" alt="Мышкоины" />560<img src="img/i/mouse_shard.png" alt="Осколки" />105</small></figcaption></figure><figure><img src="img/w/bat_pet.webp" alt="Летучий мышонок" title="Спит днём, поэтому сейчас немного растерян." loading="lazy" /><figcaption>Летучий мышонок<small><img src="img/i/w_coin.png" alt="Мышкоины" />330<img src="img/i/mouse_shard.png" alt="Осколки" />75</small></figcaption></figure><figure><img src="img/w/hedgehog.webp" alt="Ёжик с яблоком" title="Запасливый. Яблоко не отдаст." loading="lazy" /><figcaption>Ёжик с яблоком<small><img src="img/i/w_coin.png" alt="Мышкоины" />230<img src="img/i/mouse_shard.png" alt="Осколки" />60</small></figcaption></figure><figure><img src="img/w/bunny_pet.webp" alt="Весенний зайчик" title="Прыгает на месте и бережёт расписное яйцо." loading="lazy" /><figcaption>Весенний зайчик<small><img src="img/i/w_coin.png" alt="Мышкоины" />360<img src="img/i/mouse_shard.png" alt="Осколки" />80</small></figcaption></figure><figure><img src="img/w/capybara.webp" alt="Капибара" title="Мандарин на голове, полотенце на спине, полный покой." loading="lazy" /><figcaption>Капибара<small><img src="img/i/w_coin.png" alt="Мышкоины" />920<img src="img/i/mouse_shard.png" alt="Осколки" />145</small></figcaption></figure><figure><img src="img/w/octopus.webp" alt="Осьминожек" title="Восемь ножек, одна панамка и море любопытства." loading="lazy" /><figcaption>Осьминожек<small><img src="img/i/w_coin.png" alt="Мышкоины" />500<img src="img/i/mouse_shard.png" alt="Осколки" />100</small></figcaption></figure><figure><img src="img/w/mimic_pet.webp" alt="Мимик" title="Сундук, который выбрал вас. Награда за 20 часов игры." loading="lazy" /><figcaption>Мимик<small class="gift">20 часов в игре</small></figcaption></figure><figure><img src="img/w/star_whale.webp" alt="Звёздный кит" title="Проплывает мимо созвездий. Награда за 40 часов игры." loading="lazy" /><figcaption>Звёздный кит<small class="gift">40 часов в игре</small></figcaption></figure></div><div class="skins" data-panel="wands"><figure><img src="img/w/apprentice_wand.webp" alt="Палочка ученика" title="Первая палочка. Иногда искрит невпопад." loading="lazy" /><figcaption>Палочка ученика<small><img src="img/i/w_coin.png" alt="Мышкоины" />90<img src="img/i/mouse_shard.png" alt="Осколки" />48</small></figcaption></figure><figure><img src="img/w/star_wand.webp" alt="Звёздная палочка" title="Исполняет желания. Мелкие и не сразу." loading="lazy" /><figcaption>Звёздная палочка<small><img src="img/i/w_coin.png" alt="Мышкоины" />190<img src="img/i/mouse_shard.png" alt="Осколки" />60</small></figcaption></figure><figure><img src="img/w/candy_staff.webp" alt="Карамельный посох" title="Мятный, с бубенцом. Не грызть до Нового года." loading="lazy" /><figcaption>Карамельный посох<small><img src="img/i/w_coin.png" alt="Мышкоины" />320<img src="img/i/mouse_shard.png" alt="Осколки" />75</small></figcaption></figure><figure><img src="img/w/ice_staff.webp" alt="Посох стужи" title="Ледяные шипы и три снежинки по кругу." loading="lazy" /><figcaption>Посох стужи<small><img src="img/i/w_coin.png" alt="Мышкоины" />560<img src="img/i/mouse_shard.png" alt="Осколки" />105</small></figcaption></figure><figure><img src="img/w/fire_staff.webp" alt="Посох пламени" title="Горит ровно и руку не обжигает." loading="lazy" /><figcaption>Посох пламени<small><img src="img/i/w_coin.png" alt="Мышкоины" />580<img src="img/i/mouse_shard.png" alt="Осколки" />105</small></figcaption></figure><figure><img src="img/w/nature_staff.webp" alt="Посох рощи" title="Ветви живые, цветы тоже. Поливать по выходным." loading="lazy" /><figcaption>Посох рощи<small><img src="img/i/w_coin.png" alt="Мышкоины" />400<img src="img/i/mouse_shard.png" alt="Осколки" />80</small></figcaption></figure><figure><img src="img/w/skull_staff.webp" alt="Посох некроманта" title="Череп щёлкает челюстью и следит за всеми." loading="lazy" /><figcaption>Посох некроманта<small><img src="img/i/w_coin.png" alt="Мышкоины" />880<img src="img/i/mouse_shard.png" alt="Осколки" />140</small></figcaption></figure><figure><img src="img/w/witch_broom.webp" alt="Ведьмина метла" title="На кончике сидит чёрный кот. Летает только он." loading="lazy" /><figcaption>Ведьмина метла<small><img src="img/i/w_coin.png" alt="Мышкоины" />360<img src="img/i/mouse_shard.png" alt="Осколки" />80</small></figcaption></figure><figure><img src="img/w/shard_staff.webp" alt="Посох мышости" title="Главная реликвия мышиного народа." loading="lazy" /><figcaption>Посох мышости<small><img src="img/i/w_coin.png" alt="Мышкоины" />1300<img src="img/i/mouse_shard.png" alt="Осколки" />310</small></figcaption></figure><figure><img src="img/w/storm_staff.webp" alt="Посох грозы" title="Личная тучка с молниями по вызову." loading="lazy" /><figcaption>Посох грозы<small><img src="img/i/w_coin.png" alt="Мышкоины" />940<img src="img/i/mouse_shard.png" alt="Осколки" />145</small></figcaption></figure><figure><img src="img/w/astral_staff.webp" alt="Посох звездочёта" title="Планеты вокруг навершия ходят по орбитам. Награда за 40 часов игры." loading="lazy" /><figcaption>Посох звездочёта<small class="gift">40 часов в игре</small></figcaption></figure><figure><img src="img/w/archmage_staff.webp" alt="Посох архимага" title="Руны кружат вокруг кристалла. Выше только небо." loading="lazy" /><figcaption>Посох архимага<small><img src="img/i/w_coin.png" alt="Мышкоины" />1700<img src="img/i/mouse_shard.png" alt="Осколки" />235</small></figcaption></figure></div><div class="skins wide" data-panel="themes"><figure><img src="img/w/theme_new_year.webp" alt="Новогодняя площадь" title="Ёлка, огоньки в окнах и тихий снег." loading="lazy" /><figcaption>Новогодняя площадь<small><img src="img/i/w_coin.png" alt="Мышкоины" />260<img src="img/i/mouse_shard.png" alt="Осколки" />70</small></figcaption></figure><figure><img src="img/w/theme_halloween.webp" alt="Ночь Хэллоуина" title="Дом на холме, тыквы и летучие мыши." loading="lazy" /><figcaption>Ночь Хэллоуина<small><img src="img/i/w_coin.png" alt="Мышкоины" />380<img src="img/i/mouse_shard.png" alt="Осколки" />90</small></figcaption></figure><figure><img src="img/w/theme_sakura.webp" alt="Сад сакуры" title="Весна, мостик и лепестки на ветру." loading="lazy" /><figcaption>Сад сакуры<small><img src="img/i/w_coin.png" alt="Мышкоины" />240<img src="img/i/mouse_shard.png" alt="Осколки" />70</small></figcaption></figure><figure><img src="img/w/theme_beach.webp" alt="Летний пляж" title="Песок, пальмы и ленивые волны." loading="lazy" /><figcaption>Летний пляж<small><img src="img/i/w_coin.png" alt="Мышкоины" />160<img src="img/i/mouse_shard.png" alt="Осколки" />55</small></figcaption></figure><figure><img src="img/w/theme_autumn.webp" alt="Осенняя аллея" title="Фонари, скамейка и шорох листвы." loading="lazy" /><figcaption>Осенняя аллея<small><img src="img/i/w_coin.png" alt="Мышкоины" />170<img src="img/i/mouse_shard.png" alt="Осколки" />55</small></figcaption></figure><figure><img src="img/w/theme_volcano.webp" alt="Жерло вулкана" title="Лава течёт, искры летят вверх." loading="lazy" /><figcaption>Жерло вулкана<small><img src="img/i/w_coin.png" alt="Мышкоины" />400<img src="img/i/mouse_shard.png" alt="Осколки" />90</small></figcaption></figure><figure><img src="img/w/theme_library.webp" alt="Башня чародея" title="Книги до потолка и парящие свечи." loading="lazy" /><figcaption>Башня чародея<small><img src="img/i/w_coin.png" alt="Мышкоины" />280<img src="img/i/mouse_shard.png" alt="Осколки" />75</small></figcaption></figure><figure><img src="img/w/theme_cheese_moon.webp" alt="Сырная луна" title="Мышиная экспедиция с видом на Землю." loading="lazy" /><figcaption>Сырная луна<small><img src="img/i/w_coin.png" alt="Мышкоины" />480<img src="img/i/mouse_shard.png" alt="Осколки" />140</small></figcaption></figure><figure><img src="img/w/theme_islands.webp" alt="Небесные острова" title="Домик, водопад и облака под ногами." loading="lazy" /><figcaption>Небесные острова<small><img src="img/i/w_coin.png" alt="Мышкоины" />360<img src="img/i/mouse_shard.png" alt="Осколки" />85</small></figcaption></figure><figure><img src="img/w/theme_fireworks.webp" alt="Салют над городом" title="Праздник, который не заканчивается." loading="lazy" /><figcaption>Салют над городом<small><img src="img/i/w_coin.png" alt="Мышкоины" />520<img src="img/i/mouse_shard.png" alt="Осколки" />130</small></figcaption></figure></div>
+        <p class="notice">Посох персонаж держит в свободной руке. Если заняты обе, посох висит за спиной.</p>
+      </div>
+      <div class="block">
+        <h3>Награды за время в игре</h3>
+        <p>Эти 8 предметов нельзя купить. Они открываются сами, когда наберётся время. Стоять на месте бесполезно, такие минуты не считаются. Прогресс виден в магазине гардероба.</p>
+        <div class="rewards"><div class="reward"><b>8 часов</b><div><img src="img/w/clock_pack.webp" alt="Часы с кукушкой" title="Часы с кукушкой" loading="lazy" /><img src="img/w/hourglass.webp" alt="Песочные часы" title="Песочные часы" loading="lazy" /></div><span>Часы с кукушкой и песочные часы</span></div><div class="reward"><b>20 часов</b><div><img src="img/w/time_crown.webp" alt="Венец времени" title="Венец времени" loading="lazy" /><img src="img/w/mimic_pet.webp" alt="Мимик" title="Мимик" loading="lazy" /></div><span>Венец времени и мимик</span></div><div class="reward"><b>40 часов</b><div><img src="img/w/star_whale.webp" alt="Звёздный кит" title="Звёздный кит" loading="lazy" /><img src="img/w/astral_staff.webp" alt="Посох звездочёта" title="Посох звездочёта" loading="lazy" /></div><span>Звёздный кит и посох звездочёта</span></div><div class="reward"><b>100 часов</b><div><img src="img/w/seraph_wings.webp" alt="Крылья серафима" title="Крылья серафима" loading="lazy" /><img src="img/w/black_hole.webp" alt="Чёрная дыра" title="Чёрная дыра" loading="lazy" /></div><span>Крылья серафима и чёрная дыра</span></div></div>
+      </div>
+      <div class="block" id="news">
+        <h3>Новости прямо в меню</h3>
+        <p>В главном меню под сервером MouseMoon появился блок новостей. Там анонсы, обновления и события. Непрочитанные помечены словом «Новое», а нажатие открывает новость целиком. То же самое есть <a class="lnk" href="https://ult1mathul3.github.io/mousemoon-news/" target="_blank" rel="noopener">на сайте новостей</a>.</p>
+      </div>
+      <div class="block">
+        <h3>Артефакты можно скрыть</h3>
+        <p>Нажмите на глазок у слота, и артефакт пропадёт с персонажа, но продолжит работать. Кнопка под персонажем скрывает или показывает все сразу.</p>
+      </div>
+      <div class="shots n4"><figure><img src="img/shop.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Магазин гардероба, открывается на K" /><figcaption>Магазин гардероба, открывается на K</figcaption></figure><figure><img src="img/eyes.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Глазки у слотов с артефактами" /><figcaption>Глазки у слотов с артефактами</figcaption></figure><figure><img src="img/inventory.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Новый инвентарь со слотами украшений" /><figcaption>Новый инвентарь со слотами украшений</figcaption></figure><figure><img src="img/skilltree.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Древо навыков в том же стиле" /><figcaption>Древо навыков в том же стиле</figcaption></figure></div>
+      <p class="notice">Хотите переделать древо навыков? Свиток амнезии теперь выпадает с Дракона Края.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="life">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Жизнь на сервере</div>
+        <h2>Приваты, обмен и смерть</h2>
+        <p>Команды, которые пригодятся в первый же день.</p>
+      </div>
+      <div class="block" style="margin-top:0">
+        <h3>Приваты</h3>
+        <p>Теперь у каждого <b>3 привата до 150 000 блоков</b>. Считается объём: длина × ширина × высота.</p>
+        <div class="cols">
+          <div class="box"><h4>Как заприватить</h4><ol>
+            <li>Возьмите топорик: <code>/rg wand</code>. Новый можно получить раз в 5 минут.</li>
+            <li>Левой кнопкой отметьте один угол, правой второй.</li>
+            <li>Поправьте выделение: <code>/rg expand 10 up</code> поднимет его на 10 блоков.</li>
+            <li>Напишите <code>/rg claim название</code>.</li></ol></div>
+          <div class="box"><h4>Полезное</h4><ul>
+            <li><code>/rg menu</code> список своих приватов, есть и в инвентаре.</li>
+            <li><code>/rg addmember название ник</code> добавить друга.</li>
+            <li><code>/rg show название</code> подсветить границы на 20 секунд.</li>
+            <li><code>/rg kickplayer ник</code> выгнать гостя.</li>
+            </ul></div>
+          <div class="box"><h4>Что можно гостям</h4>
+            <p>Настроек теперь 20 вместо 7. Их меняют щелчком в окне «Мои приваты» или командой <code>/rg flag название настройка allow</code>, а <code>deny</code> запрещает.</p><ul>
+            <li><code>doors</code> двери и люки, <code>buttons</code> кнопки и рычаги.</li>
+            <li><code>villager-trade</code> торговля с вашими жителями.</li>
+            <li><code>chest-access</code> сундуки и печи, <code>build</code> стройка.</li></ul></div>
+          <div class="box"><h4>Проверьте сразу</h4>
+            <p>По умолчанию в новом привате <b>разрешены</b>:</p><ul>
+            <li><code>pvp</code> драки между игроками.</li>
+            <li><code>enderpearl</code> телепорт чужих внутрь жемчугом и хорусом.</li>
+            <li><code>item-pickup</code> подбор ваших вещей с земли.</li></ul>
+            <p>Не нужно — запретите.</p></div>
+        </div>
+        <div class="shots n2"><figure><img src="img/region.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Подсвеченные границы привата" /><figcaption>Подсвеченные границы привата</figcaption></figure><figure><img src="img/region_menu.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Окно «Мои приваты»" /><figcaption>Окно «Мои приваты»</figcaption></figure></div>
+      </div>
+      <div class="cols" style="margin-top:44px">
+        <div class="box"><h4>Обмен между игроками</h4>
+          <p><code>/trade ник</code> предложит обмен из любой точки мира. Когда оба подтвердят, пройдёт 3 секунды. Любая правка сбрасывает подтверждения, а закрытое окно возвращает вещи.</p>
+          <p><code>/gift ник</code> дарит предмет из руки. <code>/trade ignore ник</code> закроет запросы от игрока. В бою обмен не начнётся.</p></div>
+        <div class="box"><h4>Что будет после смерти</h4>
+          <p>Вещи ждут в <b>могиле</b>, она не исчезает. Открыть её можете только вы. Половина очков опыта пропадает, поэтому с 30 уровня вы вернётесь примерно на 22.</p>
+          <p><b>Исключение — PvP.</b> Если вас убил игрок, могилу может открыть кто угодно, а убийца заберёт 30% опыта.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fixes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Работа над ошибками</div>
+        <h2>Что починили</h2>
+        <p>Старые проблемы прошлого сезона и то, что нашлось при подготовке нового.</p>
+      </div>
+      <div class="fix">
+        <div class="box"><h4>Сервер не замирает</h4><ul><li>Полёт в новые места и телепорт больше не останавливают игру для всех.</li><li>Мир сохраняется понемногу, а не одним рывком.</li><li>Мобы вдали от игроков меньше нагружают сервер.</li></ul></div>
+        <div class="box"><h4>Astral Sorcery</h4><ul><li>Свет снова можно направить на алтарь, колодец или блок.</li><li>Связи и врата не пропадают после перезапуска.</li><li>107 перков, которые ничего не делали, заработали. Броня и урон от перков стали честными.</li><li>Друза небесного кристалла растёт около 15 минут на стадию, а не сутки.</li><li>Маяк деревьев и первый алтарь работают как надо.</li></ul></div>
+        <div class="box"><h4>Защита приватов</h4><ul><li>Чужие предметы, украшения, заклинания и големы из модов не меняют ваш приват.</li><li>Огонь, вода и лава снаружи внутрь не проходят.</li><li>Чужие заклинания и призванные существа не бьют, не поджигают и не утаскивают ваших животных. Игроков тоже, если PvP запрещено.</li><li>Вампиры не могут кусать в чужом привате, если хозяин не разрешил.</li></ul></div>
+        <div class="box"><h4>Вылеты</h4><ul><li>Убраны падения сервера от дракона на уступе и босса-плато в Сумеречном лесу.</li><li>Больше не ломают игру круг силы и пилон Mana and Artifice, медовый кокон из Bumblezone.</li></ul></div>
+        <div class="box"><h4>Моды магии</h4><ul><li>Пространственная шахта и дробление в Occultism больше не выдают барьер вместо добычи.</li><li>Голем Thaumcraft не застревает на недоступном деле: через 8 секунд берётся за другое.</li><li>Масла Vampirism снова подходят к рецептам, даже если на вас амулет Astral Sorcery.</li></ul></div>
+        <div class="box"><h4>Честная игра</h4><ul><li>Закрыты найденные способы размножать предметы в Astral Sorcery и Thaumcraft.</li><li>Кольца Rings of Saturn не выдают содержимое сундуков с добычей раньше времени.</li></ul></div>
+        <div class="box"><h4>Удобство</h4><ul><li>Рецепты в EMI открываются быстрее.</li><li>Переведено ещё больше модов.</li><li>Появились вид из-за плеча и живая камера. Не понравится — отключите в лаунчере.</li><li>Обновлены Goety, Iron's Spells, BetterEnd, BetterNether, Supplementaries, Occultism, Bumblezone и другие моды.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="rules">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Игра об этом не предупредит</div>
+        <h2>Ограничения сервера</h2>
+        <p>Прочитайте, чтобы не потерять вещи и не тратить ресурсы зря.</p>
+      </div>
+      <div class="cols">
+        <div class="box"><h4>Уборка каждые 10 минут</h4><p>Исчезают предметы на земле, если они пролежали больше минуты, а также стрелы и сферы опыта. В чате будет предупреждение за 60 и за 10 секунд. Могилы и сундуки не затрагиваются.</p></div>
+        <div class="box"><h4>Лимиты на один чанк</h4><table class="tbl"><tr><td>Лежащие предметы (стопки)</td><td>64</td></tr><tr><td>Монстры</td><td>50</td></tr><tr><td>Животные</td><td>60</td></tr></table><p style="margin-top:10px">Лишние исчезают. Приручённых, именованных и животных на поводке это не касается.</p></div>
+        <div class="box"><h4>Запрещённые вещи</h4><p>Они пропадут из инвентаря:</p><ul>
+          <li>Печати Animus: поглощения, перемещения, равноценности, свободной души, власти над временем, небесного гнева.</li><li>Жезл терраформирования из Botania.</li></ul></div>
+        <div class="box"><h4>Изменённая магия</h4><ul>
+          <li>Заклинание Blood Step отключено.</li><li>Копающее касание, Teleport и Spectral Hammer стоят вчетверо больше маны и перезаряжаются не меньше 5 секунд.</li><li>Тиара Флюгеля летает, но рывок у неё выключен.</li></ul></div>
+      </div>
+      <p class="notice">Нашли ошибку? Напишите разработчику в Discord: <b>@smc.slowdown</b>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="release">
+    <div class="wrap">
+      <div class="highlight finale reveal">
+        <img class="finale-img" src="img/hero.webp" width="1280" height="720" loading="lazy" alt="Игрок в плаще из гардероба смотрит на дракона над ночным лесом" />
+        <div>
+        <div class="kicker">Третий сезон</div>
+        <h2 style="margin-top: 14px">Mouse Moon 3.0 открывает врата</h2>
+        <div class="soon" data-release>30 декабря · 18:00 МСК</div>
+        <div class="countdown" id="countdown" style="justify-content: center" hidden>
+          <div class="timebox"><strong id="days">--</strong><span>Дней</span></div>
+          <div class="timebox"><strong id="hours">--</strong><span>Часов</span></div>
+          <div class="timebox"><strong id="minutes">--</strong><span>Минут</span></div>
+          <div class="timebox"><strong id="seconds">--</strong><span>Секунд</span></div>
+        </div>
+        <a class="btn" href="https://unimice.ru/servers/moon">ПРИСТУПИТЬ К ИГРЕ ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-row">
+    <div><a class="brand" href="#top">MOUSE <b>MOON</b></a><div style="margin-top: 8px">Обновление 3.0 · <span data-release>30 декабря · 18:00 МСК</span></div></div>
+    <div>© Mouse Moon · Неофициальный продукт Minecraft. Не одобрено Mojang и никак не связано с Mojang.</div>
+  </div>
+</footer>
+<nav aria-label="Быстрая навигация по разделам" class="section-keys"><a aria-label="Начало" title="Начало" href="#top"><span>01</span></a><a aria-label="Обновление" title="Обновление" href="#overview"><span>02</span></a><a aria-label="Расы" title="Расы" href="#races"><span>03</span></a><a aria-label="Босс" title="Босс" href="#boss"><span>04</span></a><a aria-label="Питомцы" title="Питомцы" href="#pets"><span>05</span></a><a aria-label="Магия" title="Магия" href="#magic"><span>06</span></a><a aria-label="Экраны" title="Экраны" href="#screens"><span>07</span></a><a aria-label="Гардероб" title="Гардероб" href="#style"><span>08</span></a><a aria-label="На сервере" title="На сервере" href="#life"><span>09</span></a><a aria-label="Исправления" title="Исправления" href="#fixes"><span>10</span></a><a aria-label="Правила" title="Правила" href="#rules"><span>11</span></a><a aria-label="Релиз" title="Релиз" href="#release"><span>12</span></a></nav>
+<a aria-label="Наверх" class="backtop" href="#top">↑</a>
+<script>
+      // ДАТА СТАРТА: дата и время по Москве, от неё идёт обратный отсчёт.
+      // Если указать только дату без времени, таймер скроется.
+      const RELEASE = "2026-12-30T18:00:00+03:00";
+      const target = RELEASE.includes("T") ? new Date(RELEASE).getTime() : 0;
+      if (target) {
+        const text = new Date(target).toLocaleString("ru-RU", {
+          timeZone: "Europe/Moscow", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit",
+        }).replace(" в ", " · ").replace(", ", " · ") + " МСК";
+        document.querySelectorAll("[data-release]").forEach((el) => (el.textContent = text));
+        document.getElementById("countdown").hidden = false;
+        const pad = (n) => String(Math.floor(n)).padStart(2, "0");
+        const tick = () => {
+          const d = Math.max(0, target - Date.now());
+          document.getElementById("days").textContent = pad(d / 86400000);
+          document.getElementById("hours").textContent = pad((d % 86400000) / 3600000);
+          document.getElementById("minutes").textContent = pad((d % 3600000) / 60000);
+          document.getElementById("seconds").textContent = pad((d % 60000) / 1000);
+        };
+        tick();
+        setInterval(tick, 1000);
+      }
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.05 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      const topBtn = document.querySelector(".backtop");
+      window.addEventListener("scroll", () =>
+        topBtn.classList.toggle("show", window.scrollY > 600),
+      );
+      const keyLinks = [...document.querySelectorAll(".section-keys a")];
+      const keyTargets = keyLinks
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+      const keyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              keyLinks.forEach((a) =>
+                a.classList.toggle(
+                  "active",
+                  a.getAttribute("href") === "#" + entry.target.id ||
+                    (entry.target.id === "top" && a.getAttribute("href") === "#top"),
+                ),
+              );
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+      );
+      keyTargets.forEach((el) => keyObserver.observe(el));
+    </script>
+    <script>
+     
+      (() => {
+        const box = document.createElement("div");
+        box.className = "lightbox";
+        box.innerHTML = "<img alt=''>";
+        document.body.appendChild(box);
+        const big = box.querySelector("img");
+        const close = () => {
+          box.classList.remove("open");
+          big.removeAttribute("src");
+        };
+        document.addEventListener("click", (e) => {
+          const img = e.target.closest(".media-slot img, .shots img");
+          if (!img) return;
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          box.classList.add("open");
+        });
+        box.addEventListener("click", close);
+        document.addEventListener("keydown", (e) => e.key === "Escape" && close());
+      })();
+    </script>
+
+    <script>
+      
+      (() => {
+        const dim = document.querySelector(".bg-dim");
+        let ticking = false;
+        const update = () => {
+          const progress = Math.min(1, window.scrollY / (window.innerHeight * 1.5));
+          dim.style.opacity = (progress * 0.8).toFixed(3);
+          ticking = false;
+        };
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          },
+          { passive: true },
+        );
+        update();
+      })();
+    
+      // Вкладки новинок гардероба
+      const tabs = [...document.querySelectorAll("[data-tab]")];
+      const showTab = (id) => {
+        tabs.forEach((t) => { const on = t.dataset.tab === id; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); });
+        document.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== id));
+      };
+      tabs.forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
+      showTab("hats");
+    </script>
+  </body>
+</html>
