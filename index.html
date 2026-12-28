@@ -1555,9 +1555,9 @@
       a.feature.maskcard .ico { flex: none; margin: 0; }
       .maskcard .ico img { image-rendering: auto; object-fit: contain; }
       .maskcard h3 { margin-top: 0; }
-      .maskbox { display: grid; grid-template-columns: 0.8fr 1.5fr; gap: 34px; align-items: center; padding: 34px 38px; margin-bottom: 16px; border-radius: 22px; border: 1px solid rgba(236, 196, 106, 0.42); background: radial-gradient(circle at 18% 45%, rgba(140, 159, 245, 0.3), transparent 42%), linear-gradient(120deg, rgba(40, 36, 44, 0.92), rgba(38, 26, 40, 0.92)); }
+      .maskbox { display: grid; grid-template-columns: 0.8fr 1.5fr; gap: 34px; align-items: center; padding: 34px 38px; margin-bottom: 16px; overflow: hidden; border-radius: 22px; border: 1px solid rgba(236, 196, 106, 0.42); background: radial-gradient(circle at 18% 45%, rgba(140, 159, 245, 0.3), transparent 42%), linear-gradient(120deg, rgba(40, 36, 44, 0.92), rgba(38, 26, 40, 0.92)); }
       .maskbox img { background: none; border: 0; box-shadow: none; border-radius: 0; }
-      .maskpic img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5)); }
+     
       .maskwin h3 { margin: 0 0 14px; font-size: 25px; line-height: 1.35; }
       .maskwin h3 em { font-style: normal; color: #ecc46a; }
       .maskwin p { margin: 0 0 10px; color: #d6ddea; }
@@ -1566,7 +1566,31 @@
       .maskrow .big { flex-grow: 2.1; }
       .maskrow img { display: block; margin: 0 auto; max-width: 100%; height: 118px; object-fit: contain; }
       .maskrow img:first-child { height: 48px; margin-bottom: 8px; }
-      @media (max-width: 850px) { .maskbox { grid-template-columns: 1fr; padding: 24px 20px; gap: 22px; } .maskpic img { max-width: 230px; margin: 0 auto; } .maskwin h3 { font-size: 20px; } .maskrow { gap: 8px; } .maskrow img { height: 78px; } .maskrow img:first-child { height: 34px; } }
+      @media (max-width: 850px) { .maskbox { grid-template-columns: 1fr; padding: 24px 20px; gap: 22px; } .maskpic .livemask { max-width: 230px; margin: 0 auto; } .maskwin h3 { font-size: 20px; } .maskrow { gap: 8px; } .maskrow img { height: 78px; } .maskrow img:first-child { height: 34px; } }
+
+      /* Живая маска: парит, светится и перекрашивается под мобов */
+      @property --mc { syntax: "<color>"; inherits: true; initial-value: #8c9ff5; }
+      .livemask { position: relative; --mc: #8c9ff5; transition: --mc 1.2s; perspective: 900px; }
+      .livemask .lm-glow, .livemask .lm-ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; }
+      .livemask .lm-glow { width: 150%; aspect-ratio: 1; margin: -75% 0 0 -75%; background: radial-gradient(circle, color-mix(in srgb, var(--mc) 62%, transparent), color-mix(in srgb, var(--mc) 18%, transparent) 42%, transparent 68%); animation: lm-pulse 4.5s ease-in-out infinite; }
+      .livemask .lm-ring { width: 100%; aspect-ratio: 1; margin: -50% 0 0 -50%; border: 3px solid var(--mc); opacity: 0; }
+      .livemask.flash .lm-ring { animation: lm-ring 1.3s ease-out; }
+      .livemask .lm-tilt { position: relative; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform 0.35s ease-out; }
+      .livemask .lm-float { position: relative; animation: lm-float 6s ease-in-out infinite; }
+      .livemask .lm-float img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; opacity: 0; filter: none; transition: opacity 0.9s; }
+      .livemask .lm-float img:first-child { position: relative; display: block; height: auto; opacity: 1; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.5)); }
+      .livemask .lm-float img.on { opacity: 1; }
+      .livemask .lm-float img.lm-eyes { opacity: 1; filter: drop-shadow(0 0 7px var(--mc)) drop-shadow(0 0 20px var(--mc)); animation: lm-eyes 4.5s ease-in-out infinite; }
+      .livemask .lm-spark { position: absolute; bottom: 12%; width: 9px; height: 9px; background: color-mix(in srgb, var(--mc) 55%, #fff); box-shadow: 0 0 14px 3px var(--mc); opacity: 0; pointer-events: none; animation: lm-spark 5s linear infinite; }
+      [data-mob] { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.5s; }
+      [data-mob].on { transform: translateY(-12px); filter: brightness(1.18); }
+      @keyframes lm-float { 0%, 100% { transform: translateY(6px) rotate(-1.6deg); } 50% { transform: translateY(-14px) rotate(1.8deg); } }
+      @keyframes lm-pulse { 0%, 100% { opacity: 0.65; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } }
+      @keyframes lm-eyes { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes lm-ring { from { opacity: 0.8; transform: scale(0.55); } to { opacity: 0; transform: scale(1.45); } }
+      @keyframes lm-spark { 0% { opacity: 0; transform: translateY(0) rotate(0); } 15% { opacity: 0.9; } 70% { opacity: 0.6; } 100% { opacity: 0; transform: translateY(-330px) rotate(180deg); } }
+      .livemask.paused * { animation-play-state: paused !important; }
+      @media (prefers-reduced-motion: reduce) { .livemask *, [data-mob] { animation: none !important; transition: none !important; } .livemask .lm-spark { display: none; } }
 </style>
   </head>
   <body>
@@ -2017,16 +2041,16 @@
         <p>Наденьте маску, и весь сервер увидит моба вместо вашего скина. Облик может быть почти любым: от курицы до Калдура.</p>
       </div>
       <div class="maskbox reveal">
-        <div class="maskpic"><img src="img/mask/mask.webp" width="715" height="683" alt="Маска мобов" loading="lazy" /></div>
+        <div class="maskpic"><div class="livemask"><i class="lm-glow"></i><i class="lm-ring"></i><i class="lm-spark" style="left:4%;animation-delay:-0s;animation-duration:5.2s"></i><i class="lm-spark" style="left:17%;animation-delay:-2.6s;animation-duration:6.1s"></i><i class="lm-spark" style="left:33%;animation-delay:-4s;animation-duration:4.8s"></i><i class="lm-spark" style="left:52%;animation-delay:-1.3s;animation-duration:5.6s"></i><i class="lm-spark" style="left:68%;animation-delay:-3.4s;animation-duration:6.4s"></i><i class="lm-spark" style="left:83%;animation-delay:-0.7s;animation-duration:4.9s"></i><i class="lm-spark" style="left:96%;animation-delay:-2.1s;animation-duration:5.8s"></i><div class="lm-tilt"><div class="lm-float"><img src="img/mask/mask.webp" width="715" height="683" alt="Маска мобов" /><img data-look="mouselot" src="img/mask/l_mouselot.webp" alt="" /><img data-look="macahad" src="img/mask/l_macahad.webp" alt="" /><img data-look="crocival" src="img/mask/l_crocival.webp" alt="" /><img data-look="kaldur" src="img/mask/l_kaldur.webp" alt="" /><img class="lm-eyes" src="img/mask/eyes.webp" alt="" /></div></div></div></div>
         <div class="maskwin">
           <h3>Маску получат игроки, которые первыми пройдут ветку <em>«Перчатка Бесконечности»</em></h3>
           <p>Это секретная ветка в книге квестов. Она откроется, когда найдёте первое тайное задание, а подсказки к нему могут быть где угодно.</p>
           <p><b>Облик победитель выбирает сам.</b> Администрация привяжет его к маске.</p>
           <div class="maskrow">
-            <figure><img src="img/mask/m_mouselot.webp" alt="" loading="lazy" /><img src="img/m/pet_mouselot.webp" alt="Мышелот" loading="lazy" /></figure>
-            <figure><img src="img/mask/m_macahad.webp" alt="" loading="lazy" /><img src="img/m/pet_macahad.webp" alt="Макахад" loading="lazy" /></figure>
-            <figure><img src="img/mask/m_crocival.webp" alt="" loading="lazy" /><img src="img/m/pet_crocival.webp" alt="Крокиваль" loading="lazy" /></figure>
-            <figure class="big"><img src="img/mask/m_kaldur.webp" alt="" loading="lazy" /><img src="img/m/kaldur.webp" alt="Калдур" loading="lazy" /></figure>
+            <figure data-mob="mouselot"><img src="img/mask/m_mouselot.webp" alt="" loading="lazy" /><img src="img/m/pet_mouselot.webp" alt="Мышелот" loading="lazy" /></figure>
+            <figure data-mob="macahad"><img src="img/mask/m_macahad.webp" alt="" loading="lazy" /><img src="img/m/pet_macahad.webp" alt="Макахад" loading="lazy" /></figure>
+            <figure data-mob="crocival"><img src="img/mask/m_crocival.webp" alt="" loading="lazy" /><img src="img/m/pet_crocival.webp" alt="Крокиваль" loading="lazy" /></figure>
+            <figure class="big" data-mob="kaldur"><img src="img/mask/m_kaldur.webp" alt="" loading="lazy" /><img src="img/m/kaldur.webp" alt="Калдур" loading="lazy" /></figure>
           </div>
         </div>
       </div>
@@ -2222,6 +2246,29 @@
       };
       tabs.forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
       showTab("hats");
+    
+      // Живая маска: раз в 3 секунды примеряет цвета следующего моба, наклоняется за курсором
+      (() => {
+        const box = document.querySelector(".livemask");
+        if (!box || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const looks = [["", "#8c9ff5"], ["mouselot", "#f08fa6"], ["macahad", "#e0a066"], ["crocival", "#7fcf52"], ["kaldur", "#2fd3d3"]];
+        let n = 0, seen = true;
+        const show = () => {
+          const [mob, color] = looks[n];
+          box.style.setProperty("--mc", color);
+          box.querySelectorAll("[data-look]").forEach((i) => i.classList.toggle("on", i.dataset.look === mob));
+          document.querySelectorAll("[data-mob]").forEach((m) => m.classList.toggle("on", m.dataset.mob === mob));
+          box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+        };
+        setInterval(() => { if (!seen || document.hidden) return; n = (n + 1) % looks.length; show(); }, 3000);
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; box.classList.toggle("paused", !seen); }).observe(box);
+        addEventListener("pointermove", (e) => {
+          if (!seen || e.pointerType === "touch") return;
+          const r = box.getBoundingClientRect(), lim = (v) => Math.max(-1, Math.min(1, v));
+          box.style.setProperty("--ry", lim((e.clientX - r.left - r.width / 2) / 600) * 16 + "deg");
+          box.style.setProperty("--rx", lim((e.clientY - r.top - r.height / 2) / 500) * -12 + "deg");
+        }, { passive: true });
+      })();
     </script>
   </body>
 </html>
