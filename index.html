@@ -1542,6 +1542,13 @@
         .nav-cta .short { display: inline; }
       }
       @media (max-width: 440px) { .nav .brand > span:last-child { display: none; } }
+
+      .magetree { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: stretch; margin-bottom: 16px; }
+      .magetree > div { display: grid; gap: 14px; }
+      .magetree figure { display: block; margin: 0; }
+      .magetree figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 22px; border: 1px solid var(--line); cursor: zoom-in; }
+      .magetree figcaption { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+      @media (max-width: 850px) { .magetree { grid-template-columns: 1fr; } }
 </style>
   </head>
   <body>
@@ -1603,7 +1610,7 @@
         <a class="feature reveal" href="#life"><div class="ico"><img src="img/i/region_axe.png" alt="" /></div><h3>Приваты и обмен</h3><p>Три привата вместо двух, каждый до 150 000 блоков. Безопасный обмен и могилы, которые не ограбят.</p></a>
         <a class="feature reveal" href="#screens"><div class="ico"><img src="img/i/remote.png" alt="" /></div><h3>Экраны на мане</h3><p>Телевизоры и проекторы показывают видео и картинки по ссылке прямо в мире. Питаются от Botania.</p></a>
         <a class="feature reveal" href="#bossmagic"><div class="ico"><img src="img/i/burning_manuscript.png" alt="" /></div><h3>Заклинания боссов</h3><p>67 новых заклинаний по мотивам Cataclysm. Лучшие придётся вырвать у Игниса, Маледиктуса и Вестника.</p></a>
-        <a class="feature reveal" href="#fixes"><div class="ico"><img src="img/i/tome.png" alt="" /></div><h3>Работа над ошибками</h3><p>Меньше зависаний и вылетов, честные перки, а приваты защищают и от чужих заклинаний.</p></a>
+        <a class="feature reveal" href="#skills"><div class="ico"><img src="img/i/mage.png" alt="" /></div><h3>Древо магии</h3><p>Новый класс Маг, 16 веток под разные школы и 132 навыка. Очков стало больше, но у бонусов появились пределы.</p></a>
       </div>
     </div>
   </section>
@@ -1853,7 +1860,45 @@
     </div>
   </section>
 
-  <section class="section" id="style">
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Passive Skill Tree</div>
+        <h2>Древо магии</h2>
+        <p>В древе навыков появился седьмой класс, <b>Маг</b>. Вместе с ветками для других игроков это 132 новых навыка, всего их теперь 764. Очков можно накопить 148 вместо 101, так что изучить всё не выйдет: выбирайте путь.</p>
+      </div>
+      <div class="magetree reveal">
+        <figure class="shots"><img src="img/magetree.webp" width="1400" height="1400" alt="Схема древа магии: в центре Маг, вокруг 16 веток" loading="lazy" /><figcaption>Схема древа: в центре Маг, вокруг 16 веток</figcaption></figure>
+        <div>
+          <div class="box"><h4>С чего начать</h4>
+            <p><img class="px" src="img/i/mage.png" alt="" loading="lazy" />Новый персонаж может сразу выбрать класс <b>Маг</b>. К нему ведёт кнопка «К древу магии» в окне навыков.</p>
+            <p>Уже играете другим классом? К магии ведёт тропа из 5 навыков от «Декоративных ботинок» в ветке шахтёра.</p></div>
+          <div class="box"><h4>16 веток</h4><ul>
+            <li><b>Iron's Spells:</b> молния, огонь, кровь, природа, свет, Эндер, лёд и призыв.</li>
+            <li><b>Five Celestial Pillars:</b> хрономантия, резонанс, цветоплетение, онейромантия и расплетение.</li>
+            <li><b>Другие моды:</b> Goety, Malum и Eidolon.</li></ul>
+            <p>Каждая ветка усиливает прежде всего свою магию. В конце каждой ждёт самый сильный навык.</p></div>
+          <div class="box"><h4>Три особых навыка</h4><ul>
+            <li><b>Архимаг:</b> 150 маны, быстрее чтение и перезарядка.</li>
+            <li><b>Стеклянная пушка:</b> +15% к силе заклинаний, но −20% здоровья.</li>
+            <li><b>Сердце маны:</b> +25% к восстановлению маны, но −5% к силе заклинаний.</li></ul></div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="box"><h4>Не только магам</h4><ul>
+          <li><b>Blood Magic:</b> 6 навыков. Больше крови с жертв и воли демонов, дешевле сигилы.</li>
+          <li><b>Оборотни:</b> 5 навыков. Сильнее укус, больше сытости, быстрее восстанавливается облик.</li></ul></div>
+        <div class="box"><h4>Теперь есть пределы</h4>
+          <p>Древо, самоцветы и вещи мастера вместе дают не больше:</p><ul>
+          <li>+75% урона, 35% шанса крита, 30% уклонения и 40% блока щитом;</li>
+          <li>+20 сердец, +25 брони и +20% скорости;</li>
+          <li>+25% к силе всех заклинаний и −15% к их перезарядке.</li></ul>
+          <p>Полный список есть в окне навыков, в разделе «Бонусы». Проверьте его, прежде чем тратить очки.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="style">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="kicker">Новый вид</div>
@@ -1894,11 +1939,11 @@
         <p>Нажмите на глазок у слота, и артефакт пропадёт с персонажа, но продолжит работать. Кнопка под персонажем скрывает или показывает все сразу.</p>
       </div>
       <div class="shots n4"><figure><img src="img/shop.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Магазин гардероба, открывается на K" /><figcaption>Магазин гардероба, открывается на K</figcaption></figure><figure><img src="img/eyes.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Глазки у слотов с артефактами" /><figcaption>Глазки у слотов с артефактами</figcaption></figure><figure><img src="img/inventory.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Новый инвентарь со слотами украшений" /><figcaption>Новый инвентарь со слотами украшений</figcaption></figure><figure><img src="img/skilltree.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Древо навыков в том же стиле" /><figcaption>Древо навыков в том же стиле</figcaption></figure></div>
-      <p class="notice">Хотите переделать древо навыков? Свиток амнезии теперь выпадает с Дракона Края.</p>
+      <p class="notice">Хотите переделать древо навыков? Свиток амнезии теперь выпадает с Дракона Края. За сброс вы потеряете 20% очков.</p>
     </div>
   </section>
 
-  <section class="section alt" id="life">
+  <section class="section" id="life">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="kicker">Жизнь на сервере</div>
@@ -1945,7 +1990,7 @@
     </div>
   </section>
 
-  <section class="section" id="fixes">
+  <section class="section alt" id="fixes">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="kicker">Работа над ошибками</div>
@@ -1964,7 +2009,7 @@
     </div>
   </section>
 
-  <section class="section alt" id="rules">
+  <section class="section" id="rules">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="kicker">Игра об этом не предупредит</div>
@@ -1983,7 +2028,7 @@
     </div>
   </section>
 
-  <section class="section" id="release">
+  <section class="section alt" id="release">
     <div class="wrap">
       <div class="highlight finale reveal">
         <img class="finale-img" src="img/hero.webp" width="1280" height="720" loading="lazy" alt="Игрок в плаще из гардероба смотрит на дракона над ночным лесом" />
@@ -2009,7 +2054,7 @@
     <div>© Mouse Moon · Неофициальный продукт Minecraft. Не одобрено Mojang и никак не связано с Mojang.</div>
   </div>
 </footer>
-<nav aria-label="Быстрая навигация по разделам" class="section-keys"><a aria-label="Начало" title="Начало" href="#top"><span>01</span></a><a aria-label="Обновление" title="Обновление" href="#overview"><span>02</span></a><a aria-label="Расы" title="Расы" href="#races"><span>03</span></a><a aria-label="Босс" title="Босс" href="#boss"><span>04</span></a><a aria-label="Питомцы" title="Питомцы" href="#pets"><span>05</span></a><a aria-label="Магия" title="Магия" href="#magic"><span>06</span></a><a aria-label="Экраны" title="Экраны" href="#screens"><span>07</span></a><a aria-label="Гардероб" title="Гардероб" href="#style"><span>08</span></a><a aria-label="На сервере" title="На сервере" href="#life"><span>09</span></a><a aria-label="Исправления" title="Исправления" href="#fixes"><span>10</span></a><a aria-label="Правила" title="Правила" href="#rules"><span>11</span></a><a aria-label="Релиз" title="Релиз" href="#release"><span>12</span></a></nav>
+<nav aria-label="Быстрая навигация по разделам" class="section-keys"><a aria-label="Начало" title="Начало" href="#top"><span>01</span></a><a aria-label="Обновление" title="Обновление" href="#overview"><span>02</span></a><a aria-label="Расы" title="Расы" href="#races"><span>03</span></a><a aria-label="Босс" title="Босс" href="#boss"><span>04</span></a><a aria-label="Питомцы" title="Питомцы" href="#pets"><span>05</span></a><a aria-label="Магия" title="Магия" href="#magic"><span>06</span></a><a aria-label="Экраны" title="Экраны" href="#screens"><span>07</span></a><a aria-label="Навыки" title="Навыки" href="#skills"><span>08</span></a><a aria-label="Гардероб" title="Гардероб" href="#style"><span>09</span></a><a aria-label="На сервере" title="На сервере" href="#life"><span>10</span></a><a aria-label="Исправления" title="Исправления" href="#fixes"><span>11</span></a><a aria-label="Правила" title="Правила" href="#rules"><span>12</span></a><a aria-label="Релиз" title="Релиз" href="#release"><span>13</span></a></nav>
 <a aria-label="Наверх" class="backtop" href="#top">↑</a>
 <script>
       // ДАТА СТАРТА: дата и время по Москве, от неё идёт обратный отсчёт.
