@@ -6,7 +6,7 @@
     <meta content="#090b14" name="theme-color" />
     <link rel="icon" href="https://unimice.ru/images/favicon.webp" />
     <meta content="Mouse Moon 3.0 — третий сезон магического Minecraft-сервера: новые расы, босс в вулкане, питомцы-рыцари, Thaumcraft, экраны на мане и гардероб." name="description" />
-    <title>Mouse Moon 3.0 — Третий сезон</title>
+    <title>Mouse Moon 3.0 - Третий сезон</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap");
       :root {
@@ -1549,6 +1549,24 @@
       .magetree figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 22px; border: 1px solid var(--line); cursor: zoom-in; }
       .magetree figcaption { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
       @media (max-width: 850px) { .magetree { grid-template-columns: 1fr; } }
+
+
+      a.feature.maskcard { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; border-color: rgba(236, 196, 106, 0.42); background: linear-gradient(120deg, rgba(236, 196, 106, 0.16), rgba(216, 96, 107, 0.1)); }
+      a.feature.maskcard .ico { flex: none; margin: 0; }
+      .maskcard .ico img { image-rendering: auto; object-fit: contain; }
+      .maskcard h3 { margin-top: 0; }
+      .maskbox { display: grid; grid-template-columns: 0.8fr 1.5fr; gap: 34px; align-items: center; padding: 34px 38px; margin-bottom: 16px; border-radius: 22px; border: 1px solid rgba(236, 196, 106, 0.42); background: radial-gradient(circle at 18% 45%, rgba(140, 159, 245, 0.3), transparent 42%), linear-gradient(120deg, rgba(40, 36, 44, 0.92), rgba(38, 26, 40, 0.92)); }
+      .maskbox img { background: none; border: 0; box-shadow: none; border-radius: 0; }
+      .maskpic img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5)); }
+      .maskwin h3 { margin: 0 0 14px; font-size: 25px; line-height: 1.35; }
+      .maskwin h3 em { font-style: normal; color: #ecc46a; }
+      .maskwin p { margin: 0 0 10px; color: #d6ddea; }
+      .maskrow { display: flex; align-items: flex-end; gap: 20px; margin-top: 24px; }
+      .maskrow figure { margin: 0; flex: 1 1 0; min-width: 0; text-align: center; }
+      .maskrow .big { flex-grow: 2.1; }
+      .maskrow img { display: block; margin: 0 auto; max-width: 100%; height: 118px; object-fit: contain; }
+      .maskrow img:first-child { height: 48px; margin-bottom: 8px; }
+      @media (max-width: 850px) { .maskbox { grid-template-columns: 1fr; padding: 24px 20px; gap: 22px; } .maskpic img { max-width: 230px; margin: 0 auto; } .maskwin h3 { font-size: 20px; } .maskrow { gap: 8px; } .maskrow img { height: 78px; } .maskrow img:first-child { height: 34px; } }
 </style>
   </head>
   <body>
@@ -1611,6 +1629,7 @@
         <a class="feature reveal" href="#screens"><div class="ico"><img src="img/i/remote.png" alt="" /></div><h3>Экраны на мане</h3><p>Телевизоры и проекторы показывают видео и картинки по ссылке прямо в мире. Питаются от Botania.</p></a>
         <a class="feature reveal" href="#bossmagic"><div class="ico"><img src="img/i/burning_manuscript.png" alt="" /></div><h3>Заклинания боссов</h3><p>67 новых заклинаний по мотивам Cataclysm. Лучшие придётся вырвать у Игниса, Маледиктуса и Вестника.</p></a>
         <a class="feature reveal" href="#skills"><div class="ico"><img src="img/i/mage.png" alt="" /></div><h3>Древо магии</h3><p>Новый класс Маг, 16 веток под разные школы и 132 навыка. Очков стало больше, но у бонусов появились пределы.</p></a>
+        <a class="feature reveal maskcard" href="#mask"><div class="ico"><img src="img/mask/mask.webp" alt="" /></div><div><h3>Маска мобов за квесты</h3><p>Первые, кто пройдёт секретную ветку «Перчатка Бесконечности», получат маску и сами выберут, в какого моба превращаться.</p></div></a>
       </div>
     </div>
   </section>
@@ -1990,7 +2009,40 @@
     </div>
   </section>
 
-  <section class="section alt" id="fixes">
+  <section class="section alt" id="mask">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Награда сезона</div>
+        <h2>Маска мобов</h2>
+        <p>Наденьте маску, и весь сервер увидит моба вместо вашего скина. Облик может быть почти любым: от курицы до Калдура.</p>
+      </div>
+      <div class="maskbox reveal">
+        <div class="maskpic"><img src="img/mask/mask.webp" width="715" height="683" alt="Маска мобов" loading="lazy" /></div>
+        <div class="maskwin">
+          <h3>Маску получат игроки, которые первыми пройдут ветку <em>«Перчатка Бесконечности»</em></h3>
+          <p>Это секретная ветка в книге квестов. Она откроется, когда найдёте первое тайное задание, а подсказки к нему могут быть где угодно.</p>
+          <p><b>Облик победитель выбирает сам.</b> Администрация привяжет его к маске.</p>
+          <div class="maskrow">
+            <figure><img src="img/mask/m_mouselot.webp" alt="" loading="lazy" /><img src="img/m/pet_mouselot.webp" alt="Мышелот" loading="lazy" /></figure>
+            <figure><img src="img/mask/m_macahad.webp" alt="" loading="lazy" /><img src="img/m/pet_macahad.webp" alt="Макахад" loading="lazy" /></figure>
+            <figure><img src="img/mask/m_crocival.webp" alt="" loading="lazy" /><img src="img/m/pet_crocival.webp" alt="Крокиваль" loading="lazy" /></figure>
+            <figure class="big"><img src="img/mask/m_kaldur.webp" alt="" loading="lazy" /><img src="img/m/kaldur.webp" alt="Калдур" loading="lazy" /></figure>
+          </div>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="box"><h4>Что умеет</h4><ul>
+          <li>Моб бежит, крадётся, плавает, спит и летит на элитрах вместе с вами.</li>
+          <li>Скин и броню не видно. Ник над головой тоже можно скрыть.</li>
+          <li>Маска красится в цвета выбранного моба.</li></ul></div>
+        <div class="box"><h4>Как носить</h4>
+          <p>Наденьте на голову или в слот аксессуаров, тогда шлем можно оставить. Снимете маску, и облик пропадёт.</p>
+          <p><b>Меняется только внешность.</b> Здоровье, урон и способности остаются вашими, а враждебные мобы нападают как раньше.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fixes">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="kicker">Работа над ошибками</div>
@@ -2009,7 +2061,7 @@
     </div>
   </section>
 
-  <section class="section" id="rules">
+  <section class="section alt" id="rules">
     <div class="wrap">
       <div class="section-head reveal">
         <div class="kicker">Игра об этом не предупредит</div>
@@ -2028,7 +2080,7 @@
     </div>
   </section>
 
-  <section class="section alt" id="release">
+  <section class="section" id="release">
     <div class="wrap">
       <div class="highlight finale reveal">
         <img class="finale-img" src="img/hero.webp" width="1280" height="720" loading="lazy" alt="Игрок в плаще из гардероба смотрит на дракона над ночным лесом" />
@@ -2054,7 +2106,7 @@
     <div>© Mouse Moon · Неофициальный продукт Minecraft. Не одобрено Mojang и никак не связано с Mojang.</div>
   </div>
 </footer>
-<nav aria-label="Быстрая навигация по разделам" class="section-keys"><a aria-label="Начало" title="Начало" href="#top"><span>01</span></a><a aria-label="Обновление" title="Обновление" href="#overview"><span>02</span></a><a aria-label="Расы" title="Расы" href="#races"><span>03</span></a><a aria-label="Босс" title="Босс" href="#boss"><span>04</span></a><a aria-label="Питомцы" title="Питомцы" href="#pets"><span>05</span></a><a aria-label="Магия" title="Магия" href="#magic"><span>06</span></a><a aria-label="Экраны" title="Экраны" href="#screens"><span>07</span></a><a aria-label="Навыки" title="Навыки" href="#skills"><span>08</span></a><a aria-label="Гардероб" title="Гардероб" href="#style"><span>09</span></a><a aria-label="На сервере" title="На сервере" href="#life"><span>10</span></a><a aria-label="Исправления" title="Исправления" href="#fixes"><span>11</span></a><a aria-label="Правила" title="Правила" href="#rules"><span>12</span></a><a aria-label="Релиз" title="Релиз" href="#release"><span>13</span></a></nav>
+<nav aria-label="Быстрая навигация по разделам" class="section-keys"><a aria-label="Начало" title="Начало" href="#top"><span>01</span></a><a aria-label="Обновление" title="Обновление" href="#overview"><span>02</span></a><a aria-label="Расы" title="Расы" href="#races"><span>03</span></a><a aria-label="Босс" title="Босс" href="#boss"><span>04</span></a><a aria-label="Питомцы" title="Питомцы" href="#pets"><span>05</span></a><a aria-label="Магия" title="Магия" href="#magic"><span>06</span></a><a aria-label="Экраны" title="Экраны" href="#screens"><span>07</span></a><a aria-label="Навыки" title="Навыки" href="#skills"><span>08</span></a><a aria-label="Гардероб" title="Гардероб" href="#style"><span>09</span></a><a aria-label="На сервере" title="На сервере" href="#life"><span>10</span></a><a aria-label="Маска" title="Маска" href="#mask"><span>11</span></a><a aria-label="Исправления" title="Исправления" href="#fixes"><span>12</span></a><a aria-label="Правила" title="Правила" href="#rules"><span>13</span></a><a aria-label="Релиз" title="Релиз" href="#release"><span>14</span></a></nav>
 <a aria-label="Наверх" class="backtop" href="#top">↑</a>
 <script>
       // ДАТА СТАРТА: дата и время по Москве, от неё идёт обратный отсчёт.
