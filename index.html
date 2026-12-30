@@ -1144,7 +1144,7 @@
       }
       :root {
         --ph-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8.6l3.5-3.6 3 3 4-5L19 15.4V7H5zm4 .8a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z'/%3E%3C/svg%3E");
-      } testplay in stake in strake but stake in test version 
+      }
       .ring-number.img-ph {
         width: clamp(64px, 9vw, 96px);
         aspect-ratio: 1;
@@ -1578,6 +1578,66 @@
       .team figcaption span { color: var(--muted); font-size: 15px; }
       @media (max-width: 560px) { .team { margin-top: 44px; } .team h3 { font-size: 22px; } .team-row { gap: 10px; } .team figure { width: auto; flex: 1 1 0; min-width: 0; } .team figure img { width: 80px; height: 80px; } .team figcaption b { font-size: 16px; } }
 
+      .feature-pair { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .feature-pair a.feature.maskcard { grid-column: auto; }
+      a.feature.altarcard { border-color: rgba(150, 170, 255, 0.45); background: linear-gradient(120deg, rgba(120, 140, 245, 0.24), rgba(243, 203, 107, 0.08)); }
+      .abox { display: grid; grid-template-columns: 1.25fr 1fr; gap: 34px; align-items: center; padding: 26px 34px 26px 18px; border-radius: 22px; border: 1px solid rgba(150, 170, 255, 0.38); background: radial-gradient(circle at 30% 20%, rgba(110, 130, 240, 0.34), transparent 48%), linear-gradient(180deg, #121938, #0a0e20); overflow: hidden; }
+      .ascene { overflow: visible; display: block; width: 100%; height: auto; }
+      .a-far { fill: none; stroke: #f3cb6b; stroke-width: 2; stroke-dasharray: 9 8; opacity: 0.6; }
+      .a-now { fill: none; stroke: #9fdcff; stroke-width: 4; }
+      .a-wave { fill: none; stroke: #f3cb6b; stroke-width: 5; transform-origin: 1400px 548px; animation: a-wave 5s ease-out infinite; }
+      .a-star { fill: #dfe8ff; animation: a-tw 4s ease-in-out infinite; }
+      .a-mote { fill: #ffe9a8; opacity: 0; animation: a-mote 5s linear infinite; }
+      .a-moon { animation: a-float 6s ease-in-out infinite; }
+      .a-pill rect { fill: rgba(12, 17, 40, 0.94); stroke-width: 1.5; }
+      .a-pill text { font: 800 30px Manrope, sans-serif; text-anchor: middle; }
+      .a-pill .s { font-size: 23px; font-weight: 600; fill: #b6bfdc; }
+      .atext h3 { margin: 0 0 16px; font-size: 25px; line-height: 1.35; }
+      .atext h3 em { font-style: normal; color: #f3cb6b; }
+      .atext p { margin: 0 0 12px; color: #d6ddea; }
+      .amedal { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+      .amedal img { height: 72px; width: auto; flex: none; image-rendering: pixelated; background: none; border: 0; box-shadow: none; border-radius: 0; }
+      .amedal p { margin: 0; }
+      .amedal b { color: #f3cb6b; }
+      .astages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 16px 0; }
+      .astage { position: relative; padding: 20px 20px 18px 104px; border-radius: 16px; border: 1px solid rgba(150, 170, 255, 0.22); background: rgba(16, 22, 48, 0.72); }
+      .astage .m { position: absolute; left: 18px; top: 22px; width: 70px; height: 74px; object-fit: contain; }
+      .astage h4 { margin: 0 0 4px; font-size: 17px; line-height: 1.3; }
+      .astage p { margin: 0; font-size: 15px; color: #b6bfdc; }
+      .astage .sz { color: #9fdcff; }
+      .astage .it { display: flex; gap: 7px; margin-top: 10px; }
+      .astage .it img { width: 30px; height: 30px; image-rendering: pixelated; }
+      .bpod { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; padding: 34px 40px 0; margin-bottom: 16px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255, 213, 74, 0.35); background: radial-gradient(circle at 50% 28%, rgba(255, 206, 64, 0.34), transparent 46%), linear-gradient(180deg, rgba(9, 18, 18, 0.35), rgba(9, 18, 18, 0.88)), url("img/banana/jungle.webp") center / cover; }
+      .bp { z-index: 1; position: relative; text-align: center; }
+      .bp .gift, .bp .ape { display: block; margin: 0 auto; }
+      .bp .gift { height: 128px; width: auto; margin-bottom: 10px; animation: lm-float 5s ease-in-out infinite; filter: drop-shadow(0 0 16px rgba(255, 213, 74, 0.5)); }
+      .bp.p2 .gift { height: 170px; }
+      .bp .ape { height: 200px; width: auto; margin-bottom: -4px; animation: b-hop 1.5s cubic-bezier(0.4, 0, 0.5, 1) infinite; transform-origin: 50% 100%; }
+      .bp.p1 .ape { height: 300px; }
+      .bp.p2 .ape { animation-delay: -0.5s; }
+      .bp.p3 .ape { animation-delay: -1s; }
+      .bstep { position: relative; padding: 18px 14px 20px; border-top: 10px solid #d9ae4c; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, rgba(24, 16, 4, 0.5), rgba(20, 14, 6, 0.86)), url("img/banana/log.png") 0 0 / 64px; image-rendering: pixelated; }
+      .p1 .bstep { border-color: #ffd54a; padding-bottom: 44px; }
+      .p2 .bstep { padding-bottom: 26px; }
+      .bstep h3 { margin: 0 0 10px; font-size: 26px; }
+      .p1 .bstep h3 { font-size: 32px; color: #ffd54a; }
+      .bstep ul { display: inline-block; margin: 0; padding: 0; list-style: none; text-align: left; }
+      .bstep li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 4px 0; font-weight: 700; color: #f8f0d8; }
+      .bstep li::before { display: none; }
+      .bstep li img { width: 30px; height: 30px; object-fit: contain; }
+      .bdrop { position: absolute; top: -50px; opacity: 0.85; animation: b-fall 12s linear infinite; }
+      #event .amedal b { color: #ffd54a; }
+      @keyframes a-wave { 0% { transform: scale(0.6); opacity: 0; } 12% { opacity: 1; } 75% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
+      @keyframes a-tw { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+      @keyframes a-mote { 0% { opacity: 0; transform: translateY(20px); } 20% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(-190px); } }
+      @keyframes a-float { 0%, 100% { transform: translateY(5px); } 50% { transform: translateY(-9px); } }
+      @keyframes b-hop { 0%, 55%, 100% { transform: none; } 8% { transform: scale(1.04, 0.95); } 30% { transform: translateY(-14px) scale(0.98, 1.03); } 48% { transform: scale(1.03, 0.97); } }
+      @keyframes b-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(820px) rotate(320deg); } }
+      @media (prefers-reduced-motion: reduce) { .ascene *, .bpod img { animation: none !important; } .bdrop { display: none; } }
+      @media (max-width: 1100px) { .astages { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 850px) { .feature-pair { grid-template-columns: 1fr; } .abox { grid-template-columns: 1fr; padding: 16px 18px 22px; gap: 14px; } .atext h3 { font-size: 20px; } .bpod { grid-template-columns: 1fr; gap: 30px; padding: 24px 16px 0; } .bp.p1 { order: -1; } .bstep { border-radius: 6px; padding-bottom: 20px !important; } .bp:last-child { margin-bottom: 16px; } .bp.p1 .ape { height: 250px; } }
+      @media (max-width: 560px) { .astages { grid-template-columns: 1fr; } .a-pill text { font-size: 34px; } .a-pill .s { font-size: 28px; } }
+
       /* Живая маска: парит, светится и перекрашивается под мобов */
       @property --mc { syntax: "<color>"; inherits: true; initial-value: #8c9ff5; }
       .livemask { position: relative; --mc: #8c9ff5; transition: --mc 1.2s; perspective: 900px; }
@@ -1663,7 +1723,11 @@
         <a class="feature reveal" href="#screens"><div class="ico"><img src="img/i/remote.png" alt="" /></div><h3>Экраны на мане</h3><p>Телевизоры и проекторы показывают видео и картинки по ссылке прямо в мире. Питаются от Botania.</p></a>
         <a class="feature reveal" href="#bossmagic"><div class="ico"><img src="img/i/burning_manuscript.png" alt="" /></div><h3>Заклинания боссов</h3><p>67 новых заклинаний по мотивам Cataclysm. Лучшие придётся вырвать у Игниса, Маледиктуса и Вестника.</p></a>
         <a class="feature reveal" href="#skills"><div class="ico"><img src="img/i/mage.png" alt="" /></div><h3>Древо магии</h3><p>Новый класс Маг, 16 веток под разные школы и 132 навыка. Очков стало больше, но у бонусов появились пределы.</p></a>
+        <a class="feature reveal maskcard altarcard" href="#altar"><div class="ico"><img src="img/altar/altar.webp" alt="" /></div><div><h3>Лунный алтарь расширяет мир</h3><p>Мир начинается с границы 12&nbsp;000&nbsp;×&nbsp;12&nbsp;000. Сдавайте алтарю редкие вещи всем сервером, и за четыре этапа она отодвинется до 20&nbsp;000&nbsp;×&nbsp;20&nbsp;000.</p></div></a>
+        <div class="feature-pair">
+        <a class="feature reveal maskcard" href="#event"><div class="ico"><img src="img/banana/crown.webp" alt="" /></div><div><h3>Обезьяний переполох</h3><p>Ивент: собирайте бананы и боритесь за банановую корону, накидку и мышкоины.</p></div></a>
         <a class="feature reveal maskcard" href="#mask"><div class="ico"><img src="img/mask/mask.webp" alt="" /></div><div><h3>Маска мобов за квесты</h3><p>Первые, кто пройдёт секретную ветку «Перчатка Бесконечности», получат маску и сами выберут, в какого моба превращаться.</p></div></a>
+        </div>
       </div>
     </div>
   </section>
@@ -2043,6 +2107,67 @@
     </div>
   </section>
 
+  <section class="section alt" id="altar">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Общая цель сезона</div>
+        <h2>Лунный алтарь</h2>
+        <p>Мир за границей пока закрыт. Сдавайте алтарю редкие вещи всем сервером, и граница отодвинется.</p>
+      </div>
+      <div class="abox reveal">
+        <svg class="ascene" viewBox="900 0 1000 812" role="img" aria-label="Лунный алтарь на карте мира: граница расширяется с 12 000 до 20 000 блоков">
+          <rect x="1379" y="321" width="3" height="3" class="a-star" style="animation-delay:-1.9s"/><rect x="1046" y="103" width="4" height="4" class="a-star" style="animation-delay:-4.3s"/><rect x="911" y="181" width="3" height="3" class="a-star" style="animation-delay:-2.5s"/><rect x="1824" y="317" width="5" height="5" class="a-star" style="animation-delay:-0.4s"/><rect x="1472" y="323" width="3" height="3" class="a-star" style="animation-delay:-3.5s"/><rect x="1650" y="202" width="4" height="4" class="a-star" style="animation-delay:-0.8s"/><rect x="1873" y="239" width="3" height="3" class="a-star" style="animation-delay:-4.8s"/><rect x="1337" y="88" width="6" height="6" class="a-star" style="animation-delay:-0.8s"/><rect x="957" y="64" width="3" height="3" class="a-star" style="animation-delay:-0.7s"/><rect x="1797" y="310" width="4" height="4" class="a-star" style="animation-delay:-0.3s"/><rect x="1609" y="204" width="3" height="3" class="a-star" style="animation-delay:-3.9s"/><rect x="1813" y="60" width="5" height="5" class="a-star" style="animation-delay:-4.6s"/><rect x="1114" y="353" width="3" height="3" class="a-star" style="animation-delay:-1.1s"/><rect x="1717" y="223" width="4" height="4" class="a-star" style="animation-delay:-4.4s"/><rect x="1696" y="144" width="3" height="3" class="a-star" style="animation-delay:-4.6s"/><rect x="1311" y="151" width="6" height="6" class="a-star" style="animation-delay:-1.7s"/><rect x="949" y="110" width="3" height="3" class="a-star" style="animation-delay:-3.5s"/><rect x="910" y="218" width="4" height="4" class="a-star" style="animation-delay:-0.3s"/><rect x="1292" y="259" width="3" height="3" class="a-star" style="animation-delay:-0.7s"/><rect x="1147" y="225" width="5" height="5" class="a-star" style="animation-delay:-3.7s"/><rect x="1776" y="65" width="3" height="3" class="a-star" style="animation-delay:-4.8s"/><rect x="908" y="70" width="4" height="4" class="a-star" style="animation-delay:-3.8s"/><rect x="1107" y="111" width="3" height="3" class="a-star" style="animation-delay:-1.7s"/><rect x="1818" y="50" width="6" height="6" class="a-star" style="animation-delay:-0.7s"/><rect x="1844" y="16" width="3" height="3" class="a-star" style="animation-delay:-2.5s"/><rect x="1491" y="262" width="4" height="4" class="a-star" style="animation-delay:-2.7s"/><rect x="1107" y="223" width="3" height="3" class="a-star" style="animation-delay:-0.3s"/><rect x="1101" y="335" width="5" height="5" class="a-star" style="animation-delay:-3.8s"/><rect x="1622" y="304" width="3" height="3" class="a-star" style="animation-delay:-0.7s"/><rect x="1867" y="319" width="4" height="4" class="a-star" style="animation-delay:-3.6s"/><rect x="947" y="35" width="3" height="3" class="a-star" style="animation-delay:-1.3s"/><rect x="1604" y="318" width="6" height="6" class="a-star" style="animation-delay:-4.3s"/><radialGradient id="ag"><stop offset="0" stop-color="#ffdc78" stop-opacity=".55"/><stop offset=".45" stop-color="#ffc85a" stop-opacity=".15"/><stop offset="1" stop-color="#ffc85a" stop-opacity="0"/></radialGradient><circle cx="1400" cy="150" r="300" fill="url(#ag)"/>
+          <image href="img/altar/map.webp" x="920" y="308" width="960" height="480" class="" /><defs><linearGradient id="aw" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fd4ff" stop-opacity=".6"/><stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M1400,380.0 L1736.0,548 L1400,716.0 L1064.0,548 Z" class="a-far"/><path d="M1400,356.0 L1784.0,548 L1400,740.0 L1016.0,548 Z" class="a-far"/><path d="M1400,332.0 L1832.0,548 L1400,764.0 L968.0,548 Z" class="a-far"/><path d="M1400,308.0 L1880.0,548 L1400,788.0 L920.0,548 Z" class="a-far"/>
+    <path d="M1400,404.0 L1688.0,548 L1400,692.0 L1112.0,548 Z" class="a-now"/><path d="M1112.0,548 L1400,692.0 L1688.0,548 l0,-34 L1400,658.0 L1112.0,514 Z" fill="url(#aw)"/>
+    <path d="M1400,308.0 L1880.0,548 L1400,788.0 L920.0,548 Z" class="a-wave"/>
+    <image href="img/altar/altar.webp" x="1250" y="292" width="300" height="302" class="" /><rect x="1272" y="330" width="8" height="8" class="a-mote" style="animation-delay:-0s"/><rect x="1316" y="330" width="8" height="8" class="a-mote" style="animation-delay:-2.2s"/><rect x="1352" y="330" width="8" height="8" class="a-mote" style="animation-delay:-3.7s"/><rect x="1440" y="330" width="8" height="8" class="a-mote" style="animation-delay:-1.1s"/><rect x="1478" y="330" width="8" height="8" class="a-mote" style="animation-delay:-3s"/><rect x="1530" y="330" width="8" height="8" class="a-mote" style="animation-delay:-4.4s"/>
+          <g class="a-moon"><image href="img/altar/ring_back.webp" x="1060" y="-190" width="680" height="680" class="" /><image href="img/altar/moon5.webp" x="1300" y="57" width="200" height="186" class="" /><image href="img/altar/ring_front.webp" x="1060" y="-190" width="680" height="680" class="" /></g>
+          <g class="a-pill"><rect x="925" y="706" width="280" height="92" rx="14" stroke="#9fdcff"/><text x="1065.0" y="740" class="s">На старте</text><text x="1065.0" y="778" fill="#9fdcff">12&nbsp;000 × 12&nbsp;000</text></g><g class="a-pill"><rect x="1595" y="706" width="290" height="92" rx="14" stroke="#f3cb6b"/><text x="1740.0" y="740" class="s">После 4 этапов</text><text x="1740.0" y="778" fill="#f3cb6b">20&nbsp;000 × 20&nbsp;000</text></g>
+        </svg>
+        <div class="atext">
+          <h3>Алтарь стоит на спавне, <em>в&nbsp;Башне созидания</em></h3>
+          <p><b>Каждый день шесть новых вещей.</b> Список и ваш личный лимит обновляются в полночь по Москве.</p>
+          <p><b>Счёт общий и не сгорает.</b> Очки всех игроков складываются. Набрали нужное число, и этап пройден.</p>
+          <p><b>Алтарь платит.</b> За многие вещи дают мышкоины: чем реже вещь, тем больше.</p>
+          <div class="amedal"><img src="img/altar/medal.webp" alt="" loading="lazy" /><p><b>Медаль «Первопроходец»</b> достанется каждому, кто принесёт алтарю 5000 очков.</p></div>
+        </div>
+      </div>
+      <div class="astages reveal">
+        <div class="astage"><img class="m" src="img/altar/moon1.webp" alt="" loading="lazy" /><h4>Первое дыхание</h4><p>25&nbsp;000 очков</p><p class="sz">Мир 14&nbsp;000&nbsp;×&nbsp;14&nbsp;000</p><div class="it"><img src="img/altar/aquamarine.png" alt="" loading="lazy" /><img src="img/altar/salis_mundus.png" alt="" loading="lazy" /><img src="img/altar/mana_pearl.png" alt="" loading="lazy" /><img src="img/altar/amber.png" alt="" loading="lazy" /></div></div>
+        <div class="astage"><img class="m" src="img/altar/moon2.webp" alt="" loading="lazy" /><h4>Пробуждение школ</h4><p>35&nbsp;000 очков</p><p class="sz">Мир 16&nbsp;000&nbsp;×&nbsp;16&nbsp;000</p><div class="it"><img src="img/altar/ingot_thaumium.png" alt="" loading="lazy" /><img src="img/altar/starmetal_ingot.png" alt="" loading="lazy" /><img src="img/altar/terrasteel_ingot.png" alt="" loading="lazy" /><img src="img/altar/soul_stained_steel_ingot.png" alt="" loading="lazy" /></div></div>
+        <div class="astage"><img class="m" src="img/altar/moon3.webp" alt="" loading="lazy" /><h4>Охота на чудовищ</h4><p>45&nbsp;000 очков</p><p class="sz">Мир 18&nbsp;000&nbsp;×&nbsp;18&nbsp;000</p><div class="it"><img src="img/altar/naga_scale.png" alt="" loading="lazy" /><img src="img/altar/carminite.png" alt="" loading="lazy" /><img src="img/altar/fiery_blood.png" alt="" loading="lazy" /><img src="img/altar/wraith_heart.png" alt="" loading="lazy" /></div></div>
+        <div class="astage"><img class="m" src="img/altar/moon4.webp" alt="" loading="lazy" /><h4>Последний горизонт</h4><p>55&nbsp;000 очков</p><p class="sz">Мир 20&nbsp;000&nbsp;×&nbsp;20&nbsp;000</p><div class="it"><img src="img/altar/gaia_ingot.png" alt="" loading="lazy" /><img src="img/altar/primordial_pearl.png" alt="" loading="lazy" /><img src="img/altar/mithril_ingot.png" alt="" loading="lazy" /><img src="img/altar/malignant_pewter_ingot.png" alt="" loading="lazy" /></div></div>
+      </div>
+      <p class="notice">Закрыт только обычный мир, в других измерениях границы нет. Вещи сдают у самого алтаря, а список и счёт видно откуда угодно по команде <code>/altar</code>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="event">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Ивент</div>
+        <h2>Обезьяний переполох</h2>
+        <p>Весь сервер превращается в обезьян и бежит за бананами. Трое лучших сборщиков поднимутся на пьедестал.</p>
+      </div>
+      <div class="bpod reveal"><img class="bdrop" src="img/banana/banana.webp" alt="" style="left:3%;width:34px;animation-delay:-1s;animation-duration:11s" /><img class="bdrop" src="img/banana/gold.webp" alt="" style="left:12%;width:26px;animation-delay:-7s;animation-duration:14s" /><img class="bdrop" src="img/banana/banana.webp" alt="" style="left:24%;width:40px;animation-delay:-4s;animation-duration:12s" /><img class="bdrop" src="img/banana/banana.webp" alt="" style="left:36%;width:24px;animation-delay:-9s;animation-duration:13s" /><img class="bdrop" src="img/banana/banana.webp" alt="" style="left:61%;width:30px;animation-delay:-2s;animation-duration:12s" /><img class="bdrop" src="img/banana/gold.webp" alt="" style="left:72%;width:42px;animation-delay:-6s;animation-duration:14s" /><img class="bdrop" src="img/banana/banana.webp" alt="" style="left:85%;width:26px;animation-delay:-10s;animation-duration:11s" /><img class="bdrop" src="img/banana/banana.webp" alt="" style="left:94%;width:36px;animation-delay:-3s;animation-duration:13s" />
+        <div class="bp p2"><img class="gift" src="img/banana/cape.webp" alt="Банановая накидка" loading="lazy" /><img class="ape" src="img/banana/two.webp" alt="Белая обезьяна" loading="lazy" /><div class="bstep"><h3>2 место</h3><ul><li><img src="img/banana/cape.webp" alt="" loading="lazy" />Банановая накидка</li><li><img src="img/i/w_coin.png" alt="" loading="lazy" />1000 мышкоинов</li><li><img src="img/i/golden_banana.png" alt="" loading="lazy" />5 золотых бананов</li></ul></div></div>
+        <div class="bp p1"><img class="gift" src="img/banana/ape_mask.webp" alt="Маска обезьяны" loading="lazy" /><img class="ape" src="img/banana/king.webp" alt="Рыжая обезьяна в банановой короне" loading="lazy" /><div class="bstep"><h3>1 место</h3><ul><li><img src="img/banana/ape_mask.webp" alt="" loading="lazy" />Маска обезьяны</li><li><img src="img/banana/crown.webp" alt="" loading="lazy" />Банановая корона</li><li><img src="img/i/w_coin.png" alt="" loading="lazy" />2000 мышкоинов</li></ul></div></div>
+        <div class="bp p3"><img class="gift" src="img/banana/gold3.webp" alt="Три золотых банана" loading="lazy" /><img class="ape" src="img/banana/three.webp" alt="Чёрная обезьяна" loading="lazy" /><div class="bstep"><h3>3 место</h3><ul><li><img src="img/i/w_coin.png" alt="" loading="lazy" />500 мышкоинов</li><li><img src="img/i/golden_banana.png" alt="" loading="lazy" />3 золотых банана</li></ul></div></div>
+      </div>
+      <div class="cols">
+        <div class="box"><h4>Царь обезьян</h4>
+          <p>Ивент закончится, и все снова станут людьми, а победитель сможет ходить обезьяной без всякого проклятия. Его банановую корону не купить: она одна на весь сервер.</p>
+          <div class="amedal"><img src="img/banana/medal.webp" alt="" loading="lazy" /><p><b>Медаль «Банановый сезон»</b> достанется всем, кто соберёт хотя бы 50 бананов.</p></div></div>
+        <div class="box"><h4>Как собирать</h4><ul>
+          <li>Срывайте гроздья с пальм в джунглях и на пляжах. На их месте вырастут новые.</li>
+          <li>Ищите сундуки в святилищах обезьян. Бананы засчитают тому, кто откроет первым.</li>
+          <li>Подаренные и поднятые с земли бананы не считаются, гроздья на костной муке тоже.</li>
+          <li>Бананы можно есть и тратить, засчитанное не сгорает. Свой счёт покажет <code>/bananas</code>.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section alt" id="mask">
     <div class="wrap">
       <div class="section-head reveal">
@@ -2149,7 +2274,7 @@
     <div>© Mouse Moon · Неофициальный продукт Minecraft. Не одобрено Mojang и никак не связано с Mojang.</div>
   </div>
 </footer>
-<nav aria-label="Быстрая навигация по разделам" class="section-keys"><a aria-label="Начало" title="Начало" href="#top"><span>01</span></a><a aria-label="Обновление" title="Обновление" href="#overview"><span>02</span></a><a aria-label="Расы" title="Расы" href="#races"><span>03</span></a><a aria-label="Босс" title="Босс" href="#boss"><span>04</span></a><a aria-label="Питомцы" title="Питомцы" href="#pets"><span>05</span></a><a aria-label="Магия" title="Магия" href="#magic"><span>06</span></a><a aria-label="Экраны" title="Экраны" href="#screens"><span>07</span></a><a aria-label="Навыки" title="Навыки" href="#skills"><span>08</span></a><a aria-label="Гардероб" title="Гардероб" href="#style"><span>09</span></a><a aria-label="На сервере" title="На сервере" href="#life"><span>10</span></a><a aria-label="Маска" title="Маска" href="#mask"><span>11</span></a><a aria-label="Исправления" title="Исправления" href="#fixes"><span>12</span></a><a aria-label="Правила" title="Правила" href="#rules"><span>13</span></a><a aria-label="Релиз" title="Релиз" href="#release"><span>14</span></a></nav>
+<nav aria-label="Быстрая навигация по разделам" class="section-keys"><a aria-label="Начало" title="Начало" href="#top"><span>01</span></a><a aria-label="Обновление" title="Обновление" href="#overview"><span>02</span></a><a aria-label="Расы" title="Расы" href="#races"><span>03</span></a><a aria-label="Босс" title="Босс" href="#boss"><span>04</span></a><a aria-label="Питомцы" title="Питомцы" href="#pets"><span>05</span></a><a aria-label="Магия" title="Магия" href="#magic"><span>06</span></a><a aria-label="Экраны" title="Экраны" href="#screens"><span>07</span></a><a aria-label="Навыки" title="Навыки" href="#skills"><span>08</span></a><a aria-label="Гардероб" title="Гардероб" href="#style"><span>09</span></a><a aria-label="На сервере" title="На сервере" href="#life"><span>10</span></a><a aria-label="Алтарь" title="Алтарь" href="#altar"><span>11</span></a><a aria-label="Ивент" title="Ивент" href="#event"><span>12</span></a><a aria-label="Маска" title="Маска" href="#mask"><span>13</span></a><a aria-label="Исправления" title="Исправления" href="#fixes"><span>14</span></a><a aria-label="Правила" title="Правила" href="#rules"><span>15</span></a><a aria-label="Релиз" title="Релиз" href="#release"><span>16</span></a></nav>
 <a aria-label="Наверх" class="backtop" href="#top">↑</a>
 <script>
       // ДАТА СТАРТА: дата и время по Москве, от неё идёт обратный отсчёт.
